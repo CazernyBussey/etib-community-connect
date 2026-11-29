@@ -111,6 +111,7 @@
     if (activeAudio) {
       activeAudio.onplaying = null;
       activeAudio.onended = null;
+      activeAudio.onpause = null;
       activeAudio.onerror = null;
       activeAudio.pause();
       activeAudio.currentTime = 0;
@@ -123,8 +124,8 @@
       activeUtterance.onend = null;
       activeUtterance.onerror = null;
       activeUtterance = null;
+      window.speechSynthesis.cancel();
     }
-    if (speechSupported) window.speechSynthesis.cancel();
   }
 
   function descriptionAudioUrl(business) {
@@ -138,7 +139,7 @@
     const url = descriptionAudioUrl(business);
     if (!url) return "";
     return `<div class="description-audio-panel">
-      <audio id="${id}" class="description-audio" controls preload="none" src="${escapeHtml(url)}" aria-label="Audio description for ${escapeHtml(business.name)}"></audio>
+      <audio id="${id}" preload="none" src="${escapeHtml(url)}" aria-label="Audio description for ${escapeHtml(business.name)}"></audio>
       <p><a href="${escapeHtml(url)}">Open description audio for ${escapeHtml(business.name)}</a></p>
     </div>`;
   }
@@ -159,14 +160,13 @@
     return chunks;
   }
 
-  function startSpeech(text, label, statusNode, stopButton, options = {}) {
+  function startSpeech(text, label, statusNode, options = {}) {
     cancelPlayback();
     const token = playbackToken;
     const finish = (message = "", isError = false) => {
       if (token !== playbackToken) return;
       cancelPlayback();
       statusMessage(statusNode, message, isError);
-      if (stopButton) stopButton.hidden = true;
       options.onFinish?.();
     };
     if (options.audioElement) {
@@ -176,16 +176,16 @@
       audio.onplaying = () => {
         if (token !== playbackToken) return;
         statusMessage(statusNode, `Playing description for ${label}.`);
-        if (stopButton) stopButton.hidden = false;
-        options.onStart?.();
       };
-      audio.onended = () => finish();
+      audio.onended = () => finish("Description complete.");
+      audio.onpause = () => {
+        if (audio.paused && !audio.ended) finish("Description stopped.");
+      };
       audio.onerror = () => finish("The audio could not load. Use the Open description audio link to listen.", true);
-      if (stopButton) stopButton.hidden = false;
       statusMessage(statusNode, `Loading audio for ${label}.`);
       try {
         const playing = audio.play();
-        playing.catch(() => finish("Playback did not start. Use the audio player's Play button or Open description audio link.", true));
+        playing.catch(() => finish("Playback did not start. Select Hear again or use the Open description audio link.", true));
       } catch {
         finish("Playback did not start. Use the Open description audio link.", true);
       }
@@ -212,7 +212,7 @@
     const speakNext = () => {
       if (token !== playbackToken) return;
       if (index >= chunks.length) {
-        finish();
+        finish("Description complete.");
         return;
       }
       const utterance = new SpeechSynthesisUtterance(chunks[index++]);
@@ -227,8 +227,6 @@
         if (token !== playbackToken) return;
         clearTimeout(speechStartTimer);
         speechStartTimer = null;
-        if (stopButton) stopButton.hidden = false;
-        options.onStart?.();
       };
       utterance.onend = speakNext;
       utterance.onerror = () => finish("Spoken playback could not finish. Please try again.", true);
@@ -244,15 +242,36 @@
         finish("Spoken playback could not start. Please try again.", true);
       }
     };
-    if (stopButton) stopButton.hidden = false;
     statusMessage(statusNode, `Reading description for ${label}.`);
     speakNext();
   }
 
-  function stopSpeech(statusNode, stopButton) {
-    cancelPlayback();
-    statusMessage(statusNode, "Spoken playback stopped.");
-    if (stopButton) stopButton.hidden = true;
+  function bindDescriptionButton(button, getBusiness, audioId, statusNode, idleLabel, stopLabel) {
+    let playing = false;
+    function setState(nextPlaying) {
+      playing = nextPlaying;
+      const business = getBusiness();
+      const label = playing ? stopLabel : idleLabel;
+      button.textContent = label;
+      button.setAttribute("aria-label", business ? label + " for " + business.name : label);
+    }
+    button.addEventListener("click", () => {
+      const business = getBusiness();
+      if (!business || button.getAttribute("aria-disabled") === "true") return;
+      if (playing) {
+        cancelPlayback();
+        setState(false);
+        statusMessage(statusNode, "Description stopped.");
+        return;
+      }
+      setState(true);
+      startSpeech(business.description || business.spokenSummary || business.summary,
+        business.name, statusNode, {
+          audioElement: document.getElementById(audioId),
+          onFinish: () => setState(false),
+        });
+    });
+    return () => setState(false);
   }
 
   function quickContactActionLinks(business) {
@@ -327,6 +346,7 @@
     let currentIndex = 0;
     let currentBusiness = null;
     let searchController;
+    let loadingResults = false;
     let directoryGroup = "business";
 
     const initialParameters = new URLSearchParams(window.location.search);
@@ -341,21 +361,14 @@
       window.history.replaceState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}`);
     }
 
-    function resetPreviewButton() {
-      previewButton.dataset.speaking = "false";
-      previewButton.textContent = "Hear preview";
-      previewButton.setAttribute(
-        "aria-label",
-        currentBusiness ? `Hear preview for ${currentBusiness.name}` : "Hear business preview"
-      );
-    }
+    const resetPreviewButton = bindDescriptionButton(
+      previewButton, () => currentBusiness, "directoryDescriptionAudio", speechStatus, "Hear preview", "Stop preview"
+    );
 
-    function stopDirectoryPreview(message = "") {
-      const player = document.getElementById("directoryDescriptionAudio");
-      if (player) { player.pause(); player.currentTime = 0; }
+    function stopDirectoryPreview() {
       cancelPlayback();
       resetPreviewButton();
-      statusMessage(speechStatus, message);
+      statusMessage(speechStatus, "");
     }
 
     function renderCurrentBusiness({ focusStatus = false } = {}) {
@@ -392,17 +405,20 @@
       if (focusStatus) resultCount.focus();
     }
 
-    async function loadResults({ page = 1, targetIndex = 0, focusStatus = false } = {}) {
+    async function loadResults({ page = 1, targetIndex = 0, focusStatus = false, navigationButton = null } = {}) {
       if (searchController) searchController.abort();
       const controller = new AbortController();
       searchController = controller;
+      loadingResults = true;
       stopDirectoryPreview();
       results.setAttribute("aria-busy", "true");
       results.innerHTML = '<div class="panel empty-state"><p>Searching verified businesses.</p></div>';
       statusMessage(resultCount, "Searching verified businesses.");
-      previousButton.disabled = true;
-      previewButton.disabled = true;
-      nextButton.disabled = true;
+      const navigationControls = [previousButton, previewButton, nextButton];
+      for (const button of navigationControls) {
+        if (navigationButton) button.setAttribute("aria-disabled", "true");
+        else button.disabled = true;
+      }
 
       const parameters = new URLSearchParams({
         page: String(page),
@@ -413,6 +429,7 @@
 
       try {
         const output = await api(`/listings?${parameters.toString()}`, { signal: controller.signal });
+        if (searchController !== controller) return;
         listings = output.listings || [];
         currentPage = output.pagination.page;
         totalPages = output.pagination.totalPages;
@@ -424,7 +441,7 @@
         updateAddressBar();
         renderCurrentBusiness({ focusStatus });
       } catch (error) {
-        if (error.name === "AbortError") return;
+        if (error.name === "AbortError" || searchController !== controller) return;
         listings = [];
         currentBusiness = null;
         results.innerHTML = `
@@ -434,37 +451,21 @@
           </div>
         `;
         statusMessage(resultCount, error.message, true);
+        if (navigationButton && document.activeElement === navigationButton) resultCount.focus();
         previousButton.disabled = true;
         previewButton.disabled = true;
         nextButton.disabled = true;
       } finally {
         if (searchController === controller) {
+          loadingResults = false;
+          navigationControls.forEach((button) => button.removeAttribute("aria-disabled"));
           results.setAttribute("aria-busy", "false");
         }
       }
     }
 
-    function speakCurrentBusiness() {
-      if (!currentBusiness) return;
-      if (previewButton.dataset.speaking === "true") {
-        stopDirectoryPreview("Preview stopped.");
-        return;
-      }
-      const business = currentBusiness;
-      previewButton.dataset.speaking = "true";
-      previewButton.textContent = "Stop preview";
-      previewButton.setAttribute("aria-label", `Stop preview for ${business.name}`);
-      statusMessage(speechStatus, `Loading description for ${business.name}.`);
-      startSpeech(business.description || business.spokenSummary || business.summary,
-        business.name, speechStatus, null, {
-          audioElement: document.getElementById("directoryDescriptionAudio"),
-          onFinish: resetPreviewButton
-        });
-    }
-
     function navigate(direction) {
-      if (totalListings <= 1 || !currentBusiness) return;
-      stopDirectoryPreview();
+      if (loadingResults || totalListings <= 1 || !currentBusiness) return;
 
       if (direction === "next") {
         if (currentIndex < listings.length - 1) {
@@ -474,7 +475,7 @@
           return;
         }
         const nextPage = currentPage < totalPages ? currentPage + 1 : 1;
-        loadResults({ page: nextPage, targetIndex: 0 });
+        loadResults({ page: nextPage, targetIndex: 0, navigationButton: nextButton });
         return;
       }
 
@@ -485,7 +486,7 @@
         return;
       }
       const previousPage = currentPage > 1 ? currentPage - 1 : totalPages;
-      loadResults({ page: previousPage, targetIndex: pageSize - 1 });
+      loadResults({ page: previousPage, targetIndex: pageSize - 1, navigationButton: previousButton });
     }
 
     async function loadOptions() {
@@ -533,8 +534,6 @@
       navigate("next");
     });
 
-    previewButton.addEventListener("click", speakCurrentBusiness);
-
     loadOptions();
     loadResults({ page: 1, targetIndex: 0 });
   }
@@ -558,7 +557,6 @@
     const verification = document.getElementById("verificationText");
     const correctionLink = document.getElementById("correctionLink");
     const listenButton = document.getElementById("listenProfile");
-    const stopButton = document.getElementById("stopProfileSpeech");
     const speechStatus = document.getElementById("speechStatus");
     let business;
 
@@ -572,12 +570,9 @@
     }
 
     listenButton.hidden = !speechSupported;
-    listenButton.addEventListener("click", () => {
-      if (!business) return;
-      const fullSpeech = business.description || business.spokenSummary || business.summary;
-      startSpeech(fullSpeech, business.name, speechStatus, stopButton, { audioElement: document.getElementById("profileDescriptionAudio") });
-    });
-    stopButton.addEventListener("click", () => stopSpeech(speechStatus, stopButton));
+    const resetListenButton = bindDescriptionButton(
+      listenButton, () => business, "profileDescriptionAudio", speechStatus, "Hear description", "Stop description"
+    );
 
     api(`/listings/${encodeURIComponent(identifier)}`)
       .then((output) => {
@@ -596,6 +591,7 @@
           ...business.categories.map((category) => `<span class="badge">${escapeHtml(category)}</span>`),
           business.location.remoteAvailable ? '<span class="badge">Remote available</span>' : ""
         ].join("");
+        resetListenButton();
         listenButton.disabled = false;
         statusMessage(status, "Verified business profile loaded.");
 
