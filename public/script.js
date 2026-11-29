@@ -329,6 +329,11 @@
 
     const form = document.getElementById("directorySearchForm");
     const queryField = document.getElementById("search");
+    const queryLabel = document.getElementById("queryLabel");
+    const searchButton = document.getElementById("searchDirectory");
+    const searchHeading = document.getElementById("search-heading");
+    const resultsHeading = document.getElementById("results-heading");
+    const listingNavigator = document.getElementById("listingNavigator");
     const resetButton = document.getElementById("resetFilters");
     const directoryTabs = [...document.querySelectorAll("[data-directory-group]")];
     const results = document.getElementById("directoryResults");
@@ -373,15 +378,17 @@
 
     function renderCurrentBusiness({ focusStatus = false } = {}) {
       stopDirectoryPreview();
+      const media = directoryGroup === "media";
+      const listingType = media ? "media listing" : "business listing";
 
       if (!currentBusiness) {
         results.innerHTML = `
           <div class="panel empty-state">
-            <h3>No businesses matched your search</h3>
-            <p>Try another business name, service, or location, or clear the search to browse every listing.</p>
+            <h3>No matching ${listingType}s</h3>
+            <p>Try another search or clear it to browse this section.</p>
           </div>
         `;
-        statusMessage(resultCount, "No verified businesses found.");
+        statusMessage(resultCount, `No verified ${listingType}s found.`);
         previousButton.disabled = true;
         previewButton.disabled = true;
         nextButton.disabled = true;
@@ -394,13 +401,13 @@
       results.innerHTML = listingSpotlight(currentBusiness);
       statusMessage(
         resultCount,
-        `Showing business ${absolutePosition} of ${totalListings}${searchDescription}: ${currentBusiness.name}.`
+        `Showing ${listingType} ${absolutePosition} of ${totalListings}${searchDescription}: ${currentBusiness.name}.`
       );
       previousButton.disabled = totalListings <= 1;
       nextButton.disabled = totalListings <= 1;
       previewButton.disabled = !speechSupported && !descriptionAudioUrl(currentBusiness);
-      previousButton.setAttribute("aria-label", `Show the previous business before ${currentBusiness.name}`);
-      nextButton.setAttribute("aria-label", `Show the next business after ${currentBusiness.name}`);
+      previousButton.setAttribute("aria-label", `Previous ${listingType}, before ${currentBusiness.name}`);
+      nextButton.setAttribute("aria-label", `Next ${listingType}, after ${currentBusiness.name}`);
       resetPreviewButton();
       if (focusStatus) resultCount.focus();
     }
@@ -412,8 +419,8 @@
       loadingResults = true;
       stopDirectoryPreview();
       results.setAttribute("aria-busy", "true");
-      results.innerHTML = '<div class="panel empty-state"><p>Searching verified businesses.</p></div>';
-      statusMessage(resultCount, "Searching verified businesses.");
+      results.innerHTML = '<div class="panel empty-state"><p>Searching directory listings.</p></div>';
+      statusMessage(resultCount, "Searching directory listings.");
       const navigationControls = [previousButton, previewButton, nextButton];
       for (const button of navigationControls) {
         if (navigationButton) button.setAttribute("aria-disabled", "true");
@@ -493,25 +500,34 @@
       try {
         const options = await api("/directory-options");
         const count = options.businessCount || 0;
-        catalogSummary.textContent = `${count} verified business${count === 1 ? "" : "es"} available. Catalog updated ${formatDate(options.catalogUpdated)}.`;
+        catalogSummary.textContent = `${count} verified listing${count === 1 ? "" : "s"} available. Catalog updated ${formatDate(options.catalogUpdated)}.`;
       } catch {
-        catalogSummary.textContent = "Search the verified ETIB business catalog.";
+        catalogSummary.textContent = "Search the verified ETIB directory.";
       }
     }
 
     function updateDirectoryTabs() {
+      const media = directoryGroup === "media";
+      searchHeading.textContent = media ? "Search podcasts and media" : "Search businesses and organizations";
+      searchButton.textContent = media ? "Search media" : "Search businesses";
+      queryLabel.textContent = media ? "Podcast, media outlet, or topic" : "Business, service, or location";
+      queryField.placeholder = media ? "Example: interviews or radio" : "Example: advocacy or New York";
+      resultsHeading.textContent = media ? "Media listing" : "Business listing";
+      listingNavigator.setAttribute("aria-label", media ? "Browse media listings" : "Browse business listings");
       directoryTabs.forEach((tab) => {
         const selected = tab.dataset.directoryGroup === directoryGroup;
         tab.classList.toggle("is-active", selected);
-        tab.setAttribute("aria-selected", String(selected));
+        tab.setAttribute("aria-pressed", String(selected));
       });
     }
 
     directoryTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        directoryGroup = tab.dataset.directoryGroup === "media" ? "media" : "business";
+        const nextGroup = tab.dataset.directoryGroup === "media" ? "media" : "business";
+        if (nextGroup === directoryGroup) return;
+        directoryGroup = nextGroup;
         updateDirectoryTabs();
-        loadResults({ page: 1, targetIndex: 0, focusStatus: true });
+        loadResults({ page: 1, targetIndex: 0 });
       });
     });
     updateDirectoryTabs();
