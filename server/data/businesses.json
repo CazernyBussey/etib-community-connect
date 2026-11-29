@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdated": "2026-11-14",
+  "catalogUpdated": "2026-11-29",
   "businesses": [
     {
       "id": "liner-legal",
@@ -1688,6 +1688,80 @@
         "url": "/audio/living-the-dream-with-curveball-piper-lj-f398900d62522ef5.mp3",
         "text": "Living the Dream with Curveball is an interview podcast hosted by Curtis “Curveball” Jackson, who has been blind since birth. Since 2020, the show has released more than 1,000 episodes featuring authors, entrepreneurs, advocates, artists, and people from many walks of life. Through personal stories and practical lessons, Curtis invites guests to share their experiences and inspire listeners to pursue their dreams. The show also featured Even Though I’m Blind founder Cazerny Bussey in the episode Beyond Sight: Cazerny Bussey on Vision, Advocacy, and Empowering the Blind Community."
       }
+    },
+    {
+      "id": "access-voice-radio",
+      "legacyIds": [],
+      "name": "Access Voice Radio",
+      "directoryGroup": "media",
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "listingType": "Community Service Provider",
+      "categories": [
+        "Internet Radio",
+        "Podcast",
+        "Accessible Media",
+        "Blind and Visually Impaired Support",
+        "Community Stories"
+      ],
+      "services": [
+        "24-hour internet radio",
+        "Live podcast programming",
+        "On-demand episode replay",
+        "Episode transcripts",
+        "Disability and accessibility news",
+        "Assistive technology and independent living content"
+      ],
+      "summary": "Access Voice Radio is a free, 24-hour online radio station featuring podcasts about disability, accessibility, and lived experience.",
+      "description": "Access Voice Radio is a free internet radio station that broadcasts disability-focused podcasts throughout the day and night. Programming covers accessibility, assistive technology, advocacy, independent living, employment, and personal experiences from across the disability community. Listeners can tune in live, browse the program schedule, or replay previously aired episodes with transcripts. The station is part of Access Information News and is operated by Mind Vault Solutions, Ltd.",
+      "spokenSummary": "Access Voice Radio offers free, round-the-clock internet radio with podcasts about disability, accessibility, technology, and everyday life.",
+      "blindCommunitySupport": "Provides a listening platform for programs about blindness, low vision, accessibility, and disability, including content from blind and visually impaired creators.",
+      "accessibility": "The station offers labeled playback controls, a lower-data audio stream, a pop-out player, and automatically generated episode transcripts that may contain errors. Its website states a goal of WCAG 2.2 AA accessibility.",
+      "contact": {
+        "name": "Access Voice Radio team",
+        "email": "podcasters@accessvoiceradio.com",
+        "phone": null,
+        "text": null,
+        "website": "https://accessvoiceradio.com/shows/",
+        "preferredMethod": "Website",
+        "socialLinks": [
+          {
+            "label": "How to listen",
+            "url": "https://accessvoiceradio.com/how-to-listen/"
+          },
+          {
+            "label": "Live radio stream",
+            "url": "https://stream.accessvoiceradio.com/listen/access_voice/radio.mp3"
+          },
+          {
+            "label": "Program schedule",
+            "url": "https://accessvoiceradio.com/schedule/"
+          },
+          {
+            "label": "Accessibility information",
+            "url": "https://accessvoiceradio.com/accessibility/"
+          }
+        ]
+      },
+      "location": {
+        "city": null,
+        "region": null,
+        "country": "United States",
+        "serviceArea": "Global and online",
+        "remoteAvailable": true,
+        "remoteDetails": "Free online radio and episode replays are available through the station website and supported radio apps.",
+        "inPersonNotes": null
+      },
+      "hours": "24 hours a day, seven days a week online.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-11-29"
     }
   ]
 }
