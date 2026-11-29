@@ -1761,7 +1761,11 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "descriptionAudio": {
+        "url": "/audio/access-voice-radio-piper-lj-89d0cef14ce6581a.mp3",
+        "text": "Access Voice Radio is a free internet radio station that broadcasts disability-focused podcasts throughout the day and night. Programming covers accessibility, assistive technology, advocacy, independent living, employment, and personal experiences from across the disability community. Listeners can tune in live, browse the program schedule, or replay previously aired episodes with transcripts. The station is part of Access Information News and is operated by Mind Vault Solutions, Ltd."
+      }
     }
   ]
 }
