@@ -1,0 +1,42 @@
+name: Temporary ETIB media live verification
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public media listings and narration
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          base = 'https://etib-community-connect-1.onrender.com'
+          ids = ['even-though-im-blind-radio', 'blind-history-revealed', 'even-though-im-blind-experience-podcast', 'even-though-im-blind-radio-podcast']
+          def read(path):
+              req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  return r.read()
+          for attempt in range(12):
+              try:
+                  health=json.loads(read('/api/health'))
+                  assert health['businessCount'] >= 25 and health['ok']
+                  data=json.loads(read('/api/listings?group=media&pageSize=24'))
+                  entries=data['listings']
+                  order=[x['id'] for x in entries]
+                  positions=[order.index(i) for i in ids]
+                  assert positions==sorted(positions) and all(b-a>1 for a,b in zip(positions,positions[1:]))
+                  for i in ids:
+                      detail=json.loads(read('/api/listings/'+i))['business']
+                      audio=detail['descriptionAudio']
+                      url=audio['url'] if isinstance(audio,dict) else audio
+                      assert url.startswith('/audio/') and len(read(url))>1000
+                      print('LIVE VERIFIED: '+i,flush=True)
+                  print('LIVE MEDIA ORDER: '+', '.join(order),flush=True)
+                  break
+              except Exception as e:
+                  print('Waiting for deployment: '+str(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          PY
