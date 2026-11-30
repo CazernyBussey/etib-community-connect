@@ -106,7 +106,7 @@
   let playbackToken = 0;
   let speechStartTimer = null;
 
-  function cancelPlayback() {
+  function cancelPlayback({ resetAudio = true } = {}) {
     playbackToken += 1;
     if (activeAudio) {
       activeAudio.onplaying = null;
@@ -114,7 +114,7 @@
       activeAudio.onpause = null;
       activeAudio.onerror = null;
       activeAudio.pause();
-      activeAudio.currentTime = 0;
+      if (resetAudio) activeAudio.currentTime = 0;
       activeAudio = null;
     }
     clearTimeout(speechStartTimer);
@@ -135,11 +135,11 @@
     return typeof url === "string" && /^\/audio\/[a-z0-9-]+\.mp3$/.test(url) ? url : null;
   }
 
-  function descriptionAudioPlayer(business, id) {
+  function descriptionAudioPlayer(business, id, { linkOnly = false } = {}) {
     const url = descriptionAudioUrl(business);
     if (!url) return "";
     return `<div class="description-audio-panel">
-      <audio id="${id}" preload="none" src="${escapeHtml(url)}" aria-label="Audio description for ${escapeHtml(business.name)}"></audio>
+      ${linkOnly ? "" : `<audio id="${id}" preload="none" src="${escapeHtml(url)}" aria-label="Audio description for ${escapeHtml(business.name)}"></audio>`}
       <p><a href="${escapeHtml(url)}">Open description audio for ${escapeHtml(business.name)}</a></p>
     </div>`;
   }
@@ -160,32 +160,43 @@
     return chunks;
   }
 
+  function requestMixableAudio() {
+    // Ask supporting browsers to mix page audio with other device audio.
+    // The operating system, not the website, controls VoiceOver speech and ducking.
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "ambient";
+    } catch { /* Audio Session API is optional. */ }
+  }
+
   function startSpeech(text, label, statusNode, options = {}) {
     cancelPlayback();
     const token = playbackToken;
-    const finish = (message = "", isError = false) => {
+    const finish = (message = "", isError = false, resetAudio = true) => {
       if (token !== playbackToken) return;
-      cancelPlayback();
+      cancelPlayback({ resetAudio });
       statusMessage(statusNode, message, isError);
       options.onFinish?.();
     };
     if (options.audioElement) {
       const audio = options.audioElement;
       activeAudio = audio;
-      audio.currentTime = 0;
+      if (options.mixable) {
+        requestMixableAudio();
+      }
+      if (!options.resumeAudio || audio.ended) audio.currentTime = 0;
       audio.onplaying = () => {
         if (token !== playbackToken) return;
         statusMessage(statusNode, `Playing description for ${label}.`);
       };
       audio.onended = () => finish("Description complete.");
       audio.onpause = () => {
-        if (audio.paused && !audio.ended) finish("Description stopped.");
+        if (audio.paused && !audio.ended) finish(options.resumeAudio ? "Description paused." : "Description stopped.", false, !options.resumeAudio);
       };
       audio.onerror = () => finish("The audio could not load. Use the Open description audio link to listen.", true);
       statusMessage(statusNode, `Loading audio for ${label}.`);
       try {
         const playing = audio.play();
-        playing.catch(() => finish("Playback did not start. Select Hear again or use the Open description audio link.", true));
+        playing.catch(() => finish("Playback did not start. Select Play again or use the Open description audio link.", true));
       } catch {
         finish("Playback did not start. Use the Open description audio link.", true);
       }
@@ -200,6 +211,7 @@
       finish("No description is available for this listing.", true);
       return;
     }
+    if (options.mixable) requestMixableAudio();
     const synth = window.speechSynthesis;
     let voices = [];
     try { voices = synth.getVoices(); } catch { /* Use the device default. */ }
@@ -246,32 +258,43 @@
     speakNext();
   }
 
-  function bindDescriptionButton(button, getBusiness, audioId, statusNode, idleLabel, stopLabel) {
+  function bindDescriptionButton(button, getBusiness, audioId, statusNode, idleLabel, stopLabel, { directory = false } = {}) {
     let playing = false;
     function setState(nextPlaying) {
       playing = nextPlaying;
       const business = getBusiness();
       const label = playing ? stopLabel : idleLabel;
       button.textContent = label;
-      button.setAttribute("aria-label", business ? label + " for " + business.name : label);
+      button.setAttribute("aria-label", directory ? label : business ? label + " for " + business.name : label);
     }
-    button.addEventListener("click", () => {
+    function start() {
       const business = getBusiness();
-      if (!business || button.getAttribute("aria-disabled") === "true") return;
-      if (playing) {
-        cancelPlayback();
-        setState(false);
-        statusMessage(statusNode, "Description stopped.");
-        return;
-      }
+      if (!business || button.disabled) return;
       setState(true);
+      const audio = document.getElementById(audioId);
       startSpeech(business.description || business.spokenSummary || business.summary,
         business.name, statusNode, {
-          audioElement: document.getElementById(audioId),
+          audioElement: directory && !descriptionAudioUrl(business) ? null : audio,
+          resumeAudio: directory,
+          mixable: directory,
           onFinish: () => setState(false),
         });
+    }
+    button.addEventListener("click", () => {
+      if (!getBusiness() || button.getAttribute("aria-disabled") === "true") return;
+      if (playing) {
+        const canResume = directory && !!activeAudio;
+        cancelPlayback({ resetAudio: !canResume });
+        setState(false);
+        statusMessage(statusNode, canResume ? "Description paused." : "Description stopped.");
+        return;
+      }
+      start();
     });
-    return () => setState(false);
+    const reset = () => setState(false);
+    reset.start = start;
+    reset.isPlaying = () => playing;
+    return reset;
   }
 
   function quickContactActionLinks(business) {
@@ -317,7 +340,7 @@
         <div class="quick-contact-actions" aria-label="Contact and information options for ${escapeHtml(business.name)}">
           ${quickContactActionLinks(business)}
         </div>
-        ${descriptionAudioPlayer(business, "directoryDescriptionAudio")}
+        ${descriptionAudioPlayer(business, "directoryDescriptionAudio", { linkOnly: true })}
         <p class="verification-note">Verified by ETIB on ${escapeHtml(formatDate(business.lastVerified))}.</p>
       </article>
     `;
@@ -343,6 +366,7 @@
     const previewButton = document.getElementById("previewListing");
     const nextButton = document.getElementById("nextBusiness");
     const speechStatus = document.getElementById("directorySpeechStatus");
+    const directoryAudio = document.getElementById("directoryDescriptionAudio");
     const pageSize = 24;
     let listings = [];
     let currentPage = 1;
@@ -367,7 +391,7 @@
     }
 
     const resetPreviewButton = bindDescriptionButton(
-      previewButton, () => currentBusiness, "directoryDescriptionAudio", speechStatus, "Hear preview", "Stop preview"
+      previewButton, () => currentBusiness, "directoryDescriptionAudio", speechStatus, "Play", "Pause", { directory: true }
     );
 
     function stopDirectoryPreview() {
@@ -376,10 +400,18 @@
       statusMessage(speechStatus, "");
     }
 
-    function renderCurrentBusiness({ focusStatus = false } = {}) {
+    function renderCurrentBusiness({ focusStatus = false, continuePlayback = false } = {}) {
       stopDirectoryPreview();
       const media = directoryGroup === "media";
       const listingType = media ? "media listing" : "business listing";
+      const audioUrl = currentBusiness && descriptionAudioUrl(currentBusiness);
+      if (audioUrl) {
+        if (directoryAudio.getAttribute("src") !== audioUrl) directoryAudio.src = audioUrl;
+        else if (directoryAudio.readyState) directoryAudio.currentTime = 0;
+      } else if (directoryAudio.hasAttribute("src")) {
+        directoryAudio.removeAttribute("src");
+        directoryAudio.load();
+      }
 
       if (!currentBusiness) {
         results.innerHTML = `
@@ -406,21 +438,22 @@
       previousButton.disabled = totalListings <= 1;
       nextButton.disabled = totalListings <= 1;
       previewButton.disabled = !speechSupported && !descriptionAudioUrl(currentBusiness);
-      previousButton.setAttribute("aria-label", `Previous ${listingType}, before ${currentBusiness.name}`);
-      nextButton.setAttribute("aria-label", `Next ${listingType}, after ${currentBusiness.name}`);
+      previousButton.setAttribute("aria-label", "Previous");
+      nextButton.setAttribute("aria-label", "Next");
       resetPreviewButton();
       if (focusStatus) resultCount.focus();
+      if (continuePlayback && !previewButton.disabled) resetPreviewButton.start();
     }
 
-    async function loadResults({ page = 1, targetIndex = 0, focusStatus = false, navigationButton = null } = {}) {
+    async function loadResults({ page = 1, targetIndex = 0, focusStatus = false, navigationButton = null, continuePlayback = false } = {}) {
       if (searchController) searchController.abort();
       const controller = new AbortController();
       searchController = controller;
       loadingResults = true;
       stopDirectoryPreview();
       results.setAttribute("aria-busy", "true");
-      results.innerHTML = '<div class="panel empty-state"><p>Searching directory listings.</p></div>';
-      statusMessage(resultCount, "Searching directory listings.");
+      results.innerHTML = '<div class="panel empty-state"><p>Loading listings.</p></div>';
+      statusMessage(resultCount, "Loading listings.");
       const navigationControls = [previousButton, previewButton, nextButton];
       for (const button of navigationControls) {
         if (navigationButton) button.setAttribute("aria-disabled", "true");
@@ -446,7 +479,7 @@
           : 0;
         currentBusiness = listings[currentIndex] || null;
         updateAddressBar();
-        renderCurrentBusiness({ focusStatus });
+        renderCurrentBusiness({ focusStatus, continuePlayback });
       } catch (error) {
         if (error.name === "AbortError" || searchController !== controller) return;
         listings = [];
@@ -473,27 +506,28 @@
 
     function navigate(direction) {
       if (loadingResults || totalListings <= 1 || !currentBusiness) return;
+      const continuePlayback = resetPreviewButton.isPlaying();
 
       if (direction === "next") {
         if (currentIndex < listings.length - 1) {
           currentIndex += 1;
           currentBusiness = listings[currentIndex];
-          renderCurrentBusiness();
+          renderCurrentBusiness({ continuePlayback });
           return;
         }
         const nextPage = currentPage < totalPages ? currentPage + 1 : 1;
-        loadResults({ page: nextPage, targetIndex: 0, navigationButton: nextButton });
+        loadResults({ page: nextPage, targetIndex: 0, navigationButton: nextButton, continuePlayback });
         return;
       }
 
       if (currentIndex > 0) {
         currentIndex -= 1;
         currentBusiness = listings[currentIndex];
-        renderCurrentBusiness();
+        renderCurrentBusiness({ continuePlayback });
         return;
       }
       const previousPage = currentPage > 1 ? currentPage - 1 : totalPages;
-      loadResults({ page: previousPage, targetIndex: pageSize - 1, navigationButton: previousButton });
+      loadResults({ page: previousPage, targetIndex: pageSize - 1, navigationButton: previousButton, continuePlayback });
     }
 
     async function loadOptions() {
@@ -508,8 +542,8 @@
 
     function updateDirectoryTabs() {
       const media = directoryGroup === "media";
-      searchHeading.textContent = media ? "Search podcasts and media" : "Search businesses and organizations";
-      searchButton.textContent = media ? "Search media" : "Search businesses";
+      searchHeading.textContent = media ? "Find podcasts and media" : "Find businesses and organizations";
+      searchButton.textContent = "Search";
       queryLabel.textContent = media ? "Podcast, media outlet, or topic" : "Business, service, or location";
       queryField.placeholder = media ? "Example: interviews or radio" : "Example: advocacy or New York";
       resultsHeading.textContent = media ? "Media listing" : "Business listing";

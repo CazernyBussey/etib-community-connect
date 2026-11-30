@@ -39,21 +39,21 @@
       </div>
     </section>
 
-    <section id="directory-search" class="container directory-app" aria-labelledby="search-heading" data-directory-app>
+    <section id="directory-search" class="container directory-app" data-directory-app>
       <div class="directory-tabs" role="group" aria-label="Directory sections">
         <button class="directory-tab is-active" id="businessTab" type="button" aria-pressed="true" aria-controls="directorySearchForm" data-directory-group="business">Businesses &amp; Organizations</button>
         <button class="directory-tab" id="mediaTab" type="button" aria-pressed="false" aria-controls="directorySearchForm" data-directory-group="media">Podcasts &amp; Media</button>
       </div>
 
-      <form id="directorySearchForm" class="quick-search panel" role="search" aria-describedby="search-help">
-        <h2 id="search-heading">Search the directory</h2>
+      <form id="directorySearchForm" class="quick-search panel" role="search">
+        <h2 id="search-heading">Find businesses and organizations</h2>
         <label id="queryLabel" for="search">Business, service, or location</label>
         <div class="search-row">
           <input id="search" name="q" type="search" autocomplete="off" placeholder="Example: advocacy or New York" />
-          <button class="btn btn-primary" id="searchDirectory" type="submit">Search businesses</button>
-          <button class="btn" id="resetFilters" type="button">Clear search</button>
+          <button class="btn btn-primary" id="searchDirectory" type="submit">Search</button>
+          <button class="btn" id="resetFilters" type="button">Clear</button>
         </div>
-        <p id="search-help">Leave the search blank to browse every listing in the selected section.</p>
+        <p id="search-help">Leave blank to browse all listings in this section.</p>
       </form>
 
       <section class="listing-viewer" aria-labelledby="results-heading">
@@ -64,10 +64,11 @@
 
         <nav class="listing-controls" id="listingNavigator" aria-label="Browse business listings">
           <button class="btn" id="previousBusiness" type="button" aria-controls="directoryResults" disabled>Previous</button>
-          <button class="btn btn-secondary" id="previewListing" type="button" aria-controls="directoryResults" disabled>Hear preview</button>
+          <button class="btn btn-secondary" id="previewListing" type="button" aria-controls="directoryDescriptionAudio" disabled>Play</button>
           <button class="btn" id="nextBusiness" type="button" aria-controls="directoryResults" disabled>Next</button>
         </nav>
 
+        <audio id="directoryDescriptionAudio" preload="none"></audio>
         <p id="directorySpeechStatus" class="speech-status" data-status role="status" aria-live="polite" aria-atomic="true"></p>
         <div id="directoryResults" class="single-result" aria-busy="true">
           <div class="panel empty-state"><p>Loading verified listings.</p></div>
@@ -107,7 +108,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=accessible-directory-20261129" defer></script>
+  <script src="script.js?v=accessible-listening-20261129" defer></script>
   <script src="website-link.js?v=20260730" defer></script>
 </body>
 </html>
