@@ -172,7 +172,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 3
+        "rank": 4
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -260,7 +260,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 4
+        "rank": 5
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -356,7 +356,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 5
+        "rank": 6
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -427,7 +427,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 6
+        "rank": 7
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -500,7 +500,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 7
+        "rank": 8
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -578,7 +578,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 8
+        "rank": 9
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -656,7 +656,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 9
+        "rank": 11
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -731,7 +731,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 10
+        "rank": 12
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -790,7 +790,7 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-08-17",
+      "lastVerified": "2026-11-29",
       "descriptionAudio": {
         "url": "/audio/even-though-im-blind-experience-podcast-piper-lj-20261023.mp3",
         "text": "The Even Though I'm Blind Experience Podcast, produced by Even Though I'm Blind, Inc., features conversations with blind and visually impaired people, advocates, creators, leaders, and community partners. Episodes explore blindness, accessibility, advocacy, creativity, resilience, inclusion, and the everyday experiences that shape the blind and visually impaired community."
@@ -803,7 +803,7 @@
       "status": "active",
       "featured": {
         "enabled": true,
-        "rank": 11
+        "rank": 13
       },
       "listingType": "Community Service Provider",
       "categories": [
@@ -1766,6 +1766,193 @@
         "url": "/audio/access-voice-radio-piper-lj-89d0cef14ce6581a.mp3",
         "text": "Access Voice Radio is a free internet radio station that broadcasts disability-focused podcasts throughout the day and night. Programming covers accessibility, assistive technology, advocacy, independent living, employment, and personal experiences from across the disability community. Listeners can tune in live, browse the program schedule, or replay previously aired episodes with transcripts. The station is part of Access Information News and is operated by Mind Vault Solutions, Ltd."
       }
+    },
+    {
+      "id": "even-though-im-blind-radio",
+      "legacyIds": [],
+      "name": "Even Though I'm Blind Radio (ETIB Radio)",
+      "status": "active",
+      "directoryGroup": "media",
+      "featured": {
+        "enabled": true,
+        "rank": 3
+      },
+      "listingType": "Community Service Provider",
+      "categories": [
+        "Internet Radio",
+        "Accessible Media",
+        "Music",
+        "Blind and Visually Impaired Creatives"
+      ],
+      "services": [
+        "Online radio",
+        "Music discovery",
+        "Independent artist promotion",
+        "Music submissions"
+      ],
+      "summary": "ETIB Radio is an online station spotlighting music and creativity from blind and visually impaired artists.",
+      "description": "Even Though I'm Blind Radio is an internet radio station operated by Even Though I'm Blind, Inc. The station showcases music and creative work from blind and visually impaired artists, connecting independent talent with listeners worldwide. Listeners can tune in online through Zeno Radio, and artists can submit their music through the official ETIB Radio page.",
+      "spokenSummary": "ETIB Radio is an online station spotlighting music and creativity from blind and visually impaired artists.",
+      "blindCommunitySupport": "The station provides a platform for blind and visually impaired musicians and creatives to share their work with a wider audience.",
+      "accessibility": "Listen online using the official ETIB Radio page or Zeno Radio. Contact ETIB for accessibility or submission assistance.",
+      "contact": {
+        "name": "Even Though I'm Blind, Inc.",
+        "email": "etib@eventhoughimblind.com",
+        "phone": "9108535247",
+        "text": null,
+        "website": "https://eventhoughimblind.com/even-though-im-blind-radio/",
+        "preferredMethod": "Website",
+        "socialLinks": [
+          {
+            "label": "Listen live on Zeno Radio",
+            "url": "https://zeno.fm/radio/even-though-im-blind-radio/"
+          },
+          {
+            "label": "Submit music",
+            "url": "https://form.jotform.com/260746645237059"
+          }
+        ]
+      },
+      "location": {
+        "city": null,
+        "region": null,
+        "country": "United States",
+        "serviceArea": "Global and online",
+        "remoteAvailable": true,
+        "remoteDetails": "Available online through the listed listening and information links.",
+        "inPersonNotes": null
+      },
+      "hours": "Online radio stream; programming may vary.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "blind-history-revealed",
+      "legacyIds": [],
+      "name": "Even Though I'm Blind: Blind History Revealed",
+      "status": "active",
+      "directoryGroup": "media",
+      "featured": {
+        "enabled": true,
+        "rank": 10
+      },
+      "listingType": "Community Service Provider",
+      "categories": [
+        "Accessible Media",
+        "Blind History",
+        "Education",
+        "Podcast",
+        "Accessibility"
+      ],
+      "services": [
+        "Historical storytelling",
+        "Educational articles",
+        "Audio and video episodes",
+        "Accessibility history"
+      ],
+      "summary": "Blind History Revealed explores people, inventions, and overlooked stories that shaped blindness and accessibility.",
+      "description": "Blind History Revealed is an educational media series from Even Though I'm Blind, Inc., featuring Be-Asia Gray. Through articles and narrated episodes, the series explores significant people, innovations, events, and overlooked stories in the history of blindness. It connects history with accessibility, culture, and lived experience, inviting audiences to learn about the contributions of blind and visually impaired people.",
+      "spokenSummary": "Blind History Revealed explores people, inventions, and overlooked stories that shaped blindness and accessibility.",
+      "blindCommunitySupport": "The series highlights overlooked contributions and expands public understanding of blind history, accessibility, and innovation.",
+      "accessibility": "Articles and episode listening links are provided through the ETIB website. Contact ETIB for accessible information or assistance.",
+      "contact": {
+        "name": "Even Though I'm Blind, Inc.",
+        "email": "etib@eventhoughimblind.com",
+        "phone": "9108535247",
+        "text": null,
+        "website": "https://eventhoughimblind.com/blind-history-revealed/",
+        "preferredMethod": "Website",
+        "socialLinks": [
+          {
+            "label": "Episode 3: Invented Beyond Sight",
+            "url": "https://eventhoughimblind.com/2026/11/10/invented-beyond-sight-an-innovation-series/"
+          }
+        ]
+      },
+      "location": {
+        "city": null,
+        "region": null,
+        "country": "United States",
+        "serviceArea": "Global and online",
+        "remoteAvailable": true,
+        "remoteDetails": "Available online through the listed listening and information links.",
+        "inPersonNotes": null
+      },
+      "hours": "Online series; episode availability may vary.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "even-though-im-blind-radio-podcast",
+      "legacyIds": [],
+      "name": "Even Though I'm Blind Radio Podcast",
+      "status": "active",
+      "directoryGroup": "media",
+      "featured": {
+        "enabled": true,
+        "rank": 14
+      },
+      "listingType": "Community Service Provider",
+      "categories": [
+        "Podcast",
+        "Accessible Media",
+        "Music",
+        "Artist Interviews",
+        "Creativity"
+      ],
+      "services": [
+        "Artist interviews",
+        "Music conversations",
+        "Creative journeys",
+        "Community storytelling"
+      ],
+      "summary": "The ETIB Radio Podcast connects listeners with the artists behind the music through interviews and conversations.",
+      "description": "The Even Though I'm Blind Radio Podcast, produced by Even Though I'm Blind, Inc., is hosted by Ariana Dewberry with co-host Cazerny Bussey. The show features conversations with artists, creators, and community voices, exploring music, creative journeys, accessibility, advocacy, and opportunity. Listeners can discover independent talent and hear the stories behind the music through online podcast episodes.",
+      "spokenSummary": "The ETIB Radio Podcast connects listeners with the artists behind the music through interviews and conversations.",
+      "blindCommunitySupport": "The podcast gives blind and visually impaired creatives and other independent artists a platform to share their stories, music, and perspectives.",
+      "accessibility": "Audio episodes are available on Spotify and listening links are provided on the ETIB Radio page. Contact ETIB for accessible participation or guest inquiries.",
+      "contact": {
+        "name": "Even Though I'm Blind, Inc.",
+        "email": "etib@eventhoughimblind.com",
+        "phone": "9108535247",
+        "text": null,
+        "website": "https://eventhoughimblind.com/even-though-im-blind-radio/",
+        "preferredMethod": "Website",
+        "socialLinks": [
+          {
+            "label": "Listen on Spotify",
+            "url": "https://open.spotify.com/show/6302Iby2KZMf4MWYq2sr16"
+          },
+          {
+            "label": "ETIB Radio and podcast information",
+            "url": "https://eventhoughimblind.com/even-though-im-blind-radio/"
+          }
+        ]
+      },
+      "location": {
+        "city": null,
+        "region": null,
+        "country": "United States",
+        "serviceArea": "Global and online",
+        "remoteAvailable": true,
+        "remoteDetails": "Available online through the listed listening and information links.",
+        "inPersonNotes": null
+      },
+      "hours": "Online podcast; episode availability may vary.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-11-29"
     }
   ]
 }
