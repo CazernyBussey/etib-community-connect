@@ -160,14 +160,6 @@
     return chunks;
   }
 
-  function requestMixableAudio() {
-    // Ask supporting browsers to mix page audio with other device audio.
-    // The operating system, not the website, controls VoiceOver speech and ducking.
-    try {
-      if (navigator.audioSession) navigator.audioSession.type = "ambient";
-    } catch { /* Audio Session API is optional. */ }
-  }
-
   function startSpeech(text, label, statusNode, options = {}) {
     cancelPlayback();
     const token = playbackToken;
@@ -180,9 +172,6 @@
     if (options.audioElement) {
       const audio = options.audioElement;
       activeAudio = audio;
-      if (options.mixable) {
-        requestMixableAudio();
-      }
       if (!options.resumeAudio || audio.ended) audio.currentTime = 0;
       audio.onplaying = () => {
         if (token !== playbackToken) return;
@@ -211,7 +200,6 @@
       finish("No description is available for this listing.", true);
       return;
     }
-    if (options.mixable) requestMixableAudio();
     const synth = window.speechSynthesis;
     let voices = [];
     try { voices = synth.getVoices(); } catch { /* Use the device default. */ }
@@ -276,7 +264,6 @@
         business.name, statusNode, {
           audioElement: directory && !descriptionAudioUrl(business) ? null : audio,
           resumeAudio: directory,
-          mixable: directory,
           onFinish: () => setState(false),
         });
     }
