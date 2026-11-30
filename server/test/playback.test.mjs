@@ -103,7 +103,7 @@ test("unsupported speech and device startup failures reset playback controls", (
   assert.equal(b.reset.isPlaying(),false);
 });
 
-test("hosted audio uses mixable audio and pause resumes without changing volume", async () => {
+test("hosted audio uses native playback and pause resumes without changing volume", async () => {
   let pauses = 0, plays = 0;
   const player = {currentTime:0, volume:1, ended:false, paused:true,
     play() { plays++; this.paused=false; this.onplaying(); return Promise.resolve(); },
@@ -115,7 +115,7 @@ test("hosted audio uses mixable audio and pause resumes without changing volume"
   button.click();
   assert.match(status.textContent, /Playing description for PRRF/);
   assert.equal(button.textContent,"Pause");
-  assert.equal(audioSession.type,"ambient");
+  assert.equal(audioSession.type,undefined);
   assert.equal(player.volume,1);
   player.currentTime=17;
   button.click();
