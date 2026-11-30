@@ -182,7 +182,6 @@
       activeAudio = audio;
       if (options.mixable) {
         requestMixableAudio();
-        audio.volume = 0.65;
       }
       if (!options.resumeAudio || audio.ended) audio.currentTime = 0;
       audio.onplaying = () => {
@@ -235,7 +234,7 @@
       if (voice) utterance.voice = voice;
       utterance.rate = 1;
       utterance.pitch = 1;
-      utterance.volume = options.mixable ? 0.65 : 1;
+      utterance.volume = 1;
       utterance.onstart = () => {
         if (token !== playbackToken) return;
         clearTimeout(speechStartTimer);
