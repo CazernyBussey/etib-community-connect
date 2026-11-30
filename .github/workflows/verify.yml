@@ -29,13 +29,6 @@ jobs:
           cache: npm
           cache-dependency-path: server/package-lock.json
 
-      - name: Resolve patched dependencies for review
-        run: |
-          npm audit fix --package-lock-only --ignore-scripts || true
-          echo LOCKFILE_BEGIN
-          cat package-lock.json
-          echo LOCKFILE_END
-
       - name: Install exact dependencies
         run: npm ci
 
