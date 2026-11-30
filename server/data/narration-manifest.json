@@ -138,6 +138,24 @@
       "url": "/audio/access-voice-radio-piper-lj-89d0cef14ce6581a.mp3",
       "sha256": "f8cb9385edfcded6dd61bc9efd02d76414ab9c60f3b2243bbad6a721906271f2",
       "duration": 32.612426303854875
+    },
+    {
+      "id": "even-though-im-blind-radio",
+      "url": "/audio/even-though-im-blind-radio-piper-lj-c0ec5c698db71ddf.mp3",
+      "sha256": "dbf9201714af273148b3129b30730f39fd6efc5ad795502204ebdf0e30357acd",
+      "duration": 22.209886621315192
+    },
+    {
+      "id": "blind-history-revealed",
+      "url": "/audio/blind-history-revealed-piper-lj-d70713d7fb4eaf02.mp3",
+      "sha256": "d77d848f8fed01380142e2b1bd6778cef48070285bb65238766b61a103996ba3",
+      "duration": 26.157278911564624
+    },
+    {
+      "id": "even-though-im-blind-radio-podcast",
+      "url": "/audio/even-though-im-blind-radio-podcast-piper-lj-4e6b4cc9de948ce0.mp3",
+      "sha256": "2d032eb30cc6b74ed06e52b51dc51e90d809501d7367c7f4a6fdf26809c93dc0",
+      "duration": 25.55356009070295
     }
   ]
 }

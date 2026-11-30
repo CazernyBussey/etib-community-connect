@@ -1828,7 +1828,11 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "descriptionAudio": {
+        "url": "/audio/even-though-im-blind-radio-piper-lj-c0ec5c698db71ddf.mp3",
+        "text": "Even Though I'm Blind Radio is an internet radio station operated by Even Though I'm Blind, Inc. The station showcases music and creative work from blind and visually impaired artists, connecting independent talent with listeners worldwide. Listeners can tune in online through Zeno Radio, and artists can submit their music through the official ETIB Radio page."
+      }
     },
     {
       "id": "blind-history-revealed",
@@ -1888,7 +1892,11 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "descriptionAudio": {
+        "url": "/audio/blind-history-revealed-piper-lj-d70713d7fb4eaf02.mp3",
+        "text": "Blind History Revealed is an educational media series from Even Though I'm Blind, Inc., featuring Be-Asia Gray. Through articles and narrated episodes, the series explores significant people, innovations, events, and overlooked stories in the history of blindness. It connects history with accessibility, culture, and lived experience, inviting audiences to learn about the contributions of blind and visually impaired people."
+      }
     },
     {
       "id": "even-though-im-blind-radio-podcast",
@@ -1952,7 +1960,11 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "descriptionAudio": {
+        "url": "/audio/even-though-im-blind-radio-podcast-piper-lj-4e6b4cc9de948ce0.mp3",
+        "text": "The Even Though I'm Blind Radio Podcast, produced by Even Though I'm Blind, Inc., is hosted by Ariana Dewberry with co-host Cazerny Bussey. The show features conversations with artists, creators, and community voices, exploring music, creative journeys, accessibility, advocacy, and opportunity. Listeners can discover independent talent and hear the stories behind the music through online podcast episodes."
+      }
     }
   ]
 }
