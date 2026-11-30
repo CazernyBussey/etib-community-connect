@@ -1,0 +1,60 @@
+name: Temporary live audio verification
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  public-playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.14.0
+      - name: Install browser test runner
+        run: |
+          mkdir -p /tmp/etib-audio-check
+          cd /tmp/etib-audio-check
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
+      - name: Check public playback in browser
+        working-directory: /tmp/etib-audio-check
+        run: |
+          cat > check.cjs <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const sites = [
+            {name:'Directory',url:'https://etib-community-connect-1.onrender.com/', script:'script.js', button:'#previewListing', audio:'#directoryDescriptionAudio'},
+            {name:'Seen Through Sound',url:'https://cazernybussey.github.io/seen-through-sound-mvp/playlist.html',script:'playlist.js', button:'#playButton',audio:'#audioPlayer'}
+          ];
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            let failed=false;
+            for(const site of sites){
+              const page=await browser.newPage();
+              try {
+                for(let attempt=0;attempt<9;attempt++){
+                  await page.goto(site.url+'?verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
+                  const fresh=await page.locator('script[src*="'+site.script+'?v=restored-playback-20261129"]').count();
+                  if(fresh) break;
+                  if(attempt===8) throw Error('Restored deployment not visible');
+                  await page.waitForTimeout(10000);
+                }
+                await page.waitForFunction(s=>{const b=document.querySelector(s);return b&&!b.disabled;},site.button,{timeout:45000});
+                const url=await page.locator(site.audio).evaluate(a=>a.currentSrc||a.src);
+                assert.ok(url,'Missing media URL');
+                await page.locator(site.button).click();
+                await page.waitForFunction(s=>{const a=document.querySelector(s);return a&&!a.paused&&!a.muted&&a.volume>0&&a.currentTime>0.5;},site.audio,{timeout:20000});
+                const state=await page.locator(site.audio).evaluate(a=>({seconds:a.currentTime,paused:a.paused,muted:a.muted,volume:a.volume,readyState:a.readyState}));
+                console.log(site.name+' PLAYBACK ADVANCING '+JSON.stringify(state));
+                await page.locator(site.button).click();
+                await page.waitForFunction(s=>document.querySelector(s).paused,site.audio,{timeout:5000});
+                console.log(site.name+' PAUSE PASSED');
+              } catch(e) {failed=true;console.error(site.name+' FAILED: '+e.message);}
+              finally {await page.close();}
+            }
+            await browser.close();
+            if(failed)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node check.cjs
