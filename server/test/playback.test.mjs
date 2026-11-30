@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
-function playbackHarness({ supported = true, voices = [] } = {}) {
+function playbackHarness({ supported = true, voices = [], audio = null, audioSession = {} } = {}) {
   const source = fs.readFileSync(new URL("../../public/script.js", import.meta.url), "utf8");
   const utterances = [], timers = new Map();
   let nextTimer = 0, cancellations = 0;
@@ -16,6 +16,7 @@ function playbackHarness({ supported = true, voices = [] } = {}) {
     resume() { this.paused = false; }
   };
   const context = vm.createContext({
+    navigator: { audioSession }, document: { getElementById: () => audio },
     window: { speechSynthesis: synth }, speechSupported: supported, SpeechSynthesisUtterance,
     setTimeout(fn) { timers.set(++nextTimer, fn); return nextTimer; },
     clearTimeout(id) { timers.delete(id); },
@@ -27,17 +28,33 @@ function playbackHarness({ supported = true, voices = [] } = {}) {
   return { context, utterances, synth, timers, get cancellations() { return cancellations; } };
 }
 
-test("starts device speech immediately even before voices populate", () => {
-  const h = playbackHarness(), status = {}, stop = { hidden: true };
-  h.context.startSpeech("Full description", "PRRF", status, stop);
+function buttonHarness(h, business, status) {
+  const attrs = new Map(), listeners = new Map();
+  const button = { disabled: false, textContent: "Play",
+    setAttribute(k,v) { attrs.set(k,v); }, getAttribute(k) { return attrs.get(k); },
+    addEventListener(k,fn) { listeners.set(k,fn); },
+    click() { listeners.get("click")(); }
+  };
+  const reset = h.context.bindDescriptionButton(button, () => business, "player", status, "Play", "Pause", { directory: true });
+  reset();
+  return {button, reset};
+}
+
+test("starts device speech immediately and stops via the persistent control", () => {
+  const h = playbackHarness(), status = {};
+  const {button, reset} = buttonHarness(h, {name:"PRRF", description:"Full description"}, status);
+  button.click();
   assert.equal(h.utterances[0].text, "Full description");
   assert.equal(h.utterances[0].lang, "en-US");
-  assert.equal(stop.hidden, false);
+  assert.equal(button.textContent, "Pause");
+  assert.equal(reset.isPlaying(), true);
   h.utterances[0].onstart();
   assert.equal(h.timers.size, 0);
-  h.context.stopSpeech(status, stop);
-  assert.equal(stop.hidden, true);
-  assert.equal(status.textContent, "Spoken playback stopped.");
+  button.click();
+  assert.equal(button.textContent, "Play");
+  assert.equal(reset.isPlaying(), false);
+  assert.equal(status.textContent, "Description stopped.");
+  assert.equal(h.cancellations, 1);
 });
 
 test("reads the full long description in short chunks with the local English voice", () => {
@@ -45,7 +62,7 @@ test("reads the full long description in short chunks with the local English voi
   const h = playbackHarness({ voices: [voice] }), status = {};
   const text = Array.from({length: 140}, (_, i) => `word${i}`).join(" ");
   let finishes = 0;
-  h.context.startSpeech(text, "Through Our Eyes", status, null, {onFinish() { finishes++; }});
+  h.context.startSpeech(text, "Through Our Eyes", status, {onFinish() { finishes++; }});
   for (let i = 0; i < h.utterances.length; i++) {
     const u = h.utterances[i];
     assert.ok(u.text.length <= 220);
@@ -54,7 +71,7 @@ test("reads the full long description in short chunks with the local English voi
   }
   assert.equal(h.utterances.map(u => u.text).join(" "), text);
   assert.equal(finishes, 1);
-  assert.equal(status.textContent, "");
+  assert.equal(status.textContent, "Description complete.");
 });
 
 test("stop and switching listings prevent delayed callbacks from restarting speech", () => {
@@ -65,50 +82,67 @@ test("stop and switching listings prevent delayed callbacks from restarting spee
   delayedEnd();
   assert.equal(h.utterances.length, 2);
   assert.match(status.textContent, /Second/);
-  h.context.stopSpeech(status);
+  h.context.cancelPlayback();
   assert.equal(h.utterances[1].onend, null);
   assert.equal(h.timers.size, 0);
 });
 
 test("unsupported speech and device startup failures reset playback controls", () => {
-  const unsupported = playbackHarness({supported: false}), status = {}, stop = {hidden: true};
-  unsupported.context.startSpeech("Description", "PRRF", status, stop);
+  const unsupported = playbackHarness({supported:false}), status = {};
+  const business = {name:"PRRF",description:"Description"};
+  const a = buttonHarness(unsupported,business,status);
+  a.button.click();
   assert.match(status.textContent, /not supported/);
+  assert.equal(a.button.textContent,"Play");
   const h = playbackHarness();
-  let finishes = 0;
-  h.context.startSpeech("Description", "PRRF", status, stop, {onFinish() { finishes++; }});
+  const b = buttonHarness(h,business,status);
+  b.button.click();
   [...h.timers.values()][0]();
   assert.match(status.textContent, /did not start/);
-  assert.equal(stop.hidden, true);
-  assert.equal(finishes, 1);
+  assert.equal(b.button.textContent,"Play");
+  assert.equal(b.reset.isPlaying(),false);
 });
 
-test("hosted audio plays without device speech and Stop cancels playback", async () => {
-  const h = playbackHarness({supported: false}), status = {}, stop = {hidden: true};
-  let pauses = 0;
-  const player = {
-    currentTime: 17, play() { this.onplaying(); return Promise.resolve(); },
-    pause() { pauses++; }
+test("hosted audio uses mixable audio and pause resumes without changing volume", async () => {
+  let pauses = 0, plays = 0;
+  const player = {currentTime:0, volume:1, ended:false, paused:true,
+    play() { plays++; this.paused=false; this.onplaying(); return Promise.resolve(); },
+    pause() { pauses++; this.paused=true; }
   };
-  h.context.startSpeech("Description", "PRRF", status, stop, {audioElement: player});
+  const audioSession = {};
+  const h = playbackHarness({supported:false,audio:player,audioSession}), status = {};
+  const {button,reset} = buttonHarness(h,{name:"PRRF",description:"Description",descriptionAudio:"/audio/test.mp3"},status);
+  button.click();
   assert.match(status.textContent, /Playing description for PRRF/);
-  assert.equal(player.currentTime, 0);
-  assert.equal(stop.hidden, false);
-  h.context.stopSpeech(status, stop);
-  assert.equal(pauses, 1);
-  assert.equal(stop.hidden, true);
-  assert.equal(h.utterances.length, 0);
+  assert.equal(button.textContent,"Pause");
+  assert.equal(audioSession.type,"ambient");
+  assert.equal(player.volume,1);
+  player.currentTime=17;
+  button.click();
+  assert.equal(pauses,1);
+  assert.equal(player.currentTime,17);
+  assert.equal(button.textContent,"Play");
+  button.click();
+  assert.equal(plays,2);
+  assert.equal(player.currentTime,17);
+  assert.equal(reset.isPlaying(),true);
+  player.onended();
+  assert.equal(button.textContent,"Play");
+  assert.equal(player.currentTime,0);
+  assert.equal(h.utterances.length,0);
 });
+
 test("audio rejection gives an actionable alternative and clears controls", async () => {
-  const h = playbackHarness({supported: false}), status = {}, stop = {hidden: true};
-  let finished = 0;
-  const player = {currentTime: 0, play() {return Promise.reject(new Error("blocked"));}, pause() {}};
-  h.context.startSpeech("Description", "PRRF", status, stop, {audioElement: player, onFinish() {finished++;}});
+  const player={currentTime:0,play(){return Promise.reject(new Error("blocked"));},pause(){}};
+  const h=playbackHarness({supported:false,audio:player}),status={};
+  const {button,reset}=buttonHarness(h,{name:"PRRF",descriptionAudio:"/audio/test.mp3"},status);
+  button.click();
   await Promise.resolve();
-  assert.match(status.textContent, /Open description audio link/);
-  assert.equal(stop.hidden, true);
-  assert.equal(finished, 1);
+  assert.match(status.textContent,/Open description audio link/);
+  assert.equal(button.textContent,"Play");
+  assert.equal(reset.isPlaying(),false);
 });
+
 test("recordings are only used when they match the current description", () => {
   const {context} = playbackHarness();
   assert.equal(context.descriptionAudioUrl({description:"New",descriptionAudio:{text:"Old",url:"/audio/test.mp3"}}),null);
