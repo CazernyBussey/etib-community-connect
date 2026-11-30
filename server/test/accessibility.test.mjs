@@ -83,12 +83,16 @@ test("the public interface is search-only and exposes accessible status changes"
 
   const index = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
   assert.match(index, /role="search"/i);
-  assert.match(index, /Search businesses/);
-  assert.match(index, /Visitors cannot add or edit businesses/);
+  assert.match(index, /id="searchDirectory"[^>]*>Search<\/button>/);
+  assert.equal((index.match(/type="submit"/g) || []).length, 1);
+  assert.match(index, /id="resetFilters"[^>]*>Clear<\/button>/);
+  assert.match(index, /<audio id="directoryDescriptionAudio"/);
+  assert.match(index, /id="previewListing"[^>]*>Play<\/button>/);
+  assert.match(index, /Visitors cannot add or edit listings/);
   assert.match(
     index,
     /id="previousBusiness"[\s\S]*id="previewListing"[\s\S]*id="nextBusiness"/,
-    "Previous, Hear preview, and Next controls must remain together in that order"
+    "Previous, Play, and Next controls must remain together in that order"
   );
   assert.doesNotMatch(index, /filter-category|filter-type|filter-location|filter-contact/);
   assert.match(script, /function listingSpotlight\(/);
