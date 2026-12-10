@@ -1975,7 +1975,9 @@
       },
       "directoryGroup": "business",
       "hours": "Contact the organization for current availability.",
-      "languages": [],
+      "languages": [
+        "English"
+      ],
       "certifications": [],
       "testimonial": null,
       "lastVerified": "2026-12-10",
@@ -2027,7 +2029,9 @@
       },
       "directoryGroup": "business",
       "hours": "Contact Jennifer for appointment availability.",
-      "languages": [],
+      "languages": [
+        "English"
+      ],
       "certifications": [],
       "testimonial": null,
       "lastVerified": "2026-12-10",
