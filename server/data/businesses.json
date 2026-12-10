@@ -2018,6 +2018,10 @@
         "remoteAvailable": false,
         "remoteDetails": null,
         "inPersonNotes": "Confirm program location and seasonal availability before visiting."
+      },
+      "descriptionAudio": {
+        "url": "/audio/borp-adaptive-sports-piper-lj-4262fc93db3ee371.mp3",
+        "text": "BORP Adaptive Sports and Recreation offers twice-monthly tandem group rides, seasonal cycling rentals, weekly goalball practice in Berkeley, kayaking and adaptive fitness classes. Interested participants can contact the main organization to be connected with the appropriate program manager."
       }
     },
     {
@@ -2072,6 +2076,10 @@
         "remoteAvailable": true,
         "remoteDetails": "Distance sessions are available by telephone or video.",
         "inPersonNotes": null
+      },
+      "descriptionAudio": {
+        "url": "/audio/jennifer-frederick-and-company-piper-lj-933258127cdc0da4.mp3",
+        "text": "Jennifer Frederick and Company is a blind-owned business in New York's Capital Region. Jennifer offers distance Reiki and intuitive readings by phone or video and helps independent artists and creators identify relevant podcasts and radio shows and pitch personalized guest appearances. She also hosts a podcast featuring blind and low-vision artists, entrepreneurs and advocates."
       }
     }
   ]

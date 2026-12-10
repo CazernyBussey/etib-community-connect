@@ -156,6 +156,18 @@
       "url": "/audio/even-though-im-blind-radio-podcast-piper-lj-4e6b4cc9de948ce0.mp3",
       "sha256": "2d032eb30cc6b74ed06e52b51dc51e90d809501d7367c7f4a6fdf26809c93dc0",
       "duration": 25.55356009070295
+    },
+    {
+      "id": "borp-adaptive-sports",
+      "url": "/audio/borp-adaptive-sports-piper-lj-4262fc93db3ee371.mp3",
+      "sha256": "bd3d61ce799a19663238b917fcef6228f8deb829dd7ccf534657e5bf17230801",
+      "duration": 18.692063492063493
+    },
+    {
+      "id": "jennifer-frederick-and-company",
+      "url": "/audio/jennifer-frederick-and-company-piper-lj-933258127cdc0da4.mp3",
+      "sha256": "070bf79316509534f5fbe7b9db3b2257653d10879d13c083523a419a2766e961",
+      "duration": 24.508662131519273
     }
   ]
 }
