@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdated": "2026-11-29",
+  "catalogUpdated": "2026-12-10",
   "businesses": [
     {
       "id": "liner-legal",
@@ -1964,6 +1964,110 @@
       "descriptionAudio": {
         "url": "/audio/even-though-im-blind-radio-podcast-piper-lj-4e6b4cc9de948ce0.mp3",
         "text": "The Even Though I'm Blind Radio Podcast, produced by Even Though I'm Blind, Inc., is hosted by Ariana Dewberry with co-host Cazerny Bussey. The show features conversations with artists, creators, and community voices, exploring music, creative journeys, accessibility, advocacy, and opportunity. Listeners can discover independent talent and hear the stories behind the music through online podcast episodes."
+      }
+    },
+    {
+      "legacyIds": [],
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "directoryGroup": "business",
+      "hours": "Contact the organization for current availability.",
+      "languages": [],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-12-10",
+      "id": "borp-adaptive-sports",
+      "name": "BORP Adaptive Sports and Recreation",
+      "listingType": "Community Service Provider",
+      "categories": [
+        "Adaptive Sports",
+        "Recreation",
+        "Community Resources"
+      ],
+      "services": [
+        "Tandem cycling",
+        "Goalball",
+        "Kayaking",
+        "Adaptive fitness classes",
+        "Seasonal cycling rentals"
+      ],
+      "summary": "BORP offers adaptive sports and recreation, including tandem cycling and goalball in Berkeley.",
+      "description": "BORP Adaptive Sports and Recreation offers twice-monthly tandem group rides, seasonal cycling rentals, weekly goalball practice in Berkeley, kayaking and adaptive fitness classes. Interested participants can contact the main organization to be connected with the appropriate program manager.",
+      "spokenSummary": "BORP offers adaptive cycling, goalball, kayaking and fitness programs. Contact BORP to find the right program.",
+      "blindCommunitySupport": "Tandem cycling and goalball provide recreational opportunities for blind and visually impaired participants.",
+      "accessibility": "Contact BORP about equipment, sighted pilots, accommodations, seasonal availability and how to get started.",
+      "contact": {
+        "name": "BORP program information team",
+        "email": "info@borp.org",
+        "phone": null,
+        "text": null,
+        "website": "https://www.borp.org/",
+        "preferredMethod": "Email",
+        "socialLinks": []
+      },
+      "location": {
+        "city": "Berkeley",
+        "region": "California",
+        "country": "United States",
+        "serviceArea": "Berkeley and surrounding area",
+        "remoteAvailable": false,
+        "remoteDetails": null,
+        "inPersonNotes": "Confirm program location and seasonal availability before visiting."
+      }
+    },
+    {
+      "legacyIds": [],
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "directoryGroup": "business",
+      "hours": "Contact Jennifer for appointment availability.",
+      "languages": [],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-12-10",
+      "id": "jennifer-frederick-and-company",
+      "name": "Jennifer Frederick and Company",
+      "listingType": "Blind-Owned / Visually Impaired-Owned",
+      "categories": [
+        "Wellness",
+        "Media Outreach",
+        "Entrepreneurship"
+      ],
+      "services": [
+        "Distance Reiki",
+        "Intuitive readings",
+        "Personalized media outreach",
+        "Podcast and radio guest booking",
+        "Podcast hosting"
+      ],
+      "summary": "Jennifer Frederick and Company offers remote wellness sessions and personalized media outreach for independent artists and creators.",
+      "description": "Jennifer Frederick and Company is a blind-owned business in New York's Capital Region. Jennifer offers distance Reiki and intuitive readings by phone or video and helps independent artists and creators identify relevant podcasts and radio shows and pitch personalized guest appearances. She also hosts a podcast featuring blind and low-vision artists, entrepreneurs and advocates.",
+      "spokenSummary": "Jennifer Frederick offers remote Reiki and intuitive readings, personalized media outreach and a podcast featuring blind and low-vision community members.",
+      "blindCommunitySupport": "The business is owned by a legally blind entrepreneur and its podcast highlights blind and low-vision voices.",
+      "accessibility": "Distance sessions are offered by phone or video. Contact Jennifer for specific accommodations and service arrangements.",
+      "contact": {
+        "name": "Jennifer Frederick",
+        "email": null,
+        "phone": "5187553505",
+        "text": null,
+        "website": "https://jenniferfrederick.com/",
+        "preferredMethod": "Website",
+        "socialLinks": []
+      },
+      "location": {
+        "city": null,
+        "region": "New York",
+        "country": "United States",
+        "serviceArea": "Remote services",
+        "remoteAvailable": true,
+        "remoteDetails": "Distance sessions are available by telephone or video.",
+        "inPersonNotes": null
       }
     }
   ]
