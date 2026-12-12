@@ -168,6 +168,12 @@
       "url": "/audio/jennifer-frederick-and-company-piper-lj-933258127cdc0da4.mp3",
       "sha256": "070bf79316509534f5fbe7b9db3b2257653d10879d13c083523a419a2766e961",
       "duration": 24.508662131519273
+    },
+    {
+      "id": "outlook-on-radio-western",
+      "url": "/audio/outlook-on-radio-western-piper-lj-204ba90608c450cc.mp3",
+      "sha256": "b34632584b846b89c2126deae3d4622fd0d8b3a93ffdfb354a60dd144ac5d475",
+      "duration": 30.592290249433105
     }
   ]
 }
