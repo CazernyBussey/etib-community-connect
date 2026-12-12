@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdated": "2026-12-10",
+  "catalogUpdated": "2026-12-12",
   "businesses": [
     {
       "id": "liner-legal",
@@ -2080,6 +2080,87 @@
       "descriptionAudio": {
         "url": "/audio/jennifer-frederick-and-company-piper-lj-933258127cdc0da4.mp3",
         "text": "Jennifer Frederick and Company is a blind-owned business in New York's Capital Region. Jennifer offers distance Reiki and intuitive readings by phone or video and helps independent artists and creators identify relevant podcasts and radio shows and pitch personalized guest appearances. She also hosts a podcast featuring blind and low-vision artists, entrepreneurs and advocates."
+      }
+    },
+    {
+      "id": "outlook-on-radio-western",
+      "legacyIds": [],
+      "name": "Outlook on Radio Western",
+      "directoryGroup": "media",
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "listingType": "Community Service Provider",
+      "categories": [
+        "Podcast",
+        "Accessible Media",
+        "Radio",
+        "Advocacy",
+        "Blind and Visually Impaired Support"
+      ],
+      "services": [
+        "Radio talk show",
+        "Podcast episodes",
+        "Guest interviews",
+        "Accessibility and advocacy conversations",
+        "Blind community stories"
+      ],
+      "summary": "Outlook on Radio Western is a blind-led Canadian radio show and podcast exploring accessibility, advocacy, equality and everyday life.",
+      "description": "Hosted by siblings Brian and Kerry Kijewski and co-host Barry Toner, Outlook on Radio Western is a radio show and podcast from London, Ontario, Canada. Since 2018, the show has brought conversations about accessibility, inclusion, advocacy, culture and lived experience to the airwaves. Listen to the full podcast archive online or tune in to 94.9 CHRW Radio Western on Mondays from 11 a.m. to noon Eastern.",
+      "spokenSummary": "Outlook on Radio Western is a blind-led Canadian radio show and podcast hosted by Brian and Kerry Kijewski and Barry Toner, featuring conversations about accessibility, advocacy and everyday life.",
+      "blindCommunitySupport": "The show centers blind perspectives and brings disability, accessibility, equality and community stories to a wider audience.",
+      "accessibility": "Audio episodes are available through SoundCloud and Apple Podcasts. Contact the show by email for questions about transcripts or other accessibility arrangements.",
+      "contact": {
+        "name": "Brian Kijewski, Kerry Kijewski and Barry Toner",
+        "email": "outlookonradiowestern@gmail.com",
+        "phone": null,
+        "text": null,
+        "website": "https://soundcloud.com/outlookonradiowestern",
+        "preferredMethod": "Website",
+        "socialLinks": [
+          {
+            "label": "Apple Podcasts – full show",
+            "url": "https://podcasts.apple.com/us/podcast/outlook-on-radio-western/id1527876739"
+          },
+          {
+            "label": "SoundCloud – podcast archive",
+            "url": "https://soundcloud.com/outlookonradiowestern"
+          },
+          {
+            "label": "Facebook",
+            "url": "https://www.facebook.com/outlookonradiowestern"
+          },
+          {
+            "label": "Radio Western",
+            "url": "https://radiowestern.ca/"
+          },
+          {
+            "label": "ETIB interview feature",
+            "url": "https://eventhoughimblind.com/2026/12/12/cazerny-bussey-outlook-radio-western-interview/"
+          }
+        ]
+      },
+      "location": {
+        "city": "London",
+        "region": "Ontario",
+        "country": "Canada",
+        "serviceArea": "London, Ontario and global online listeners",
+        "remoteAvailable": true,
+        "remoteDetails": "Full podcast episodes are available online.",
+        "inPersonNotes": null
+      },
+      "hours": "Mondays, 11 a.m. to noon Eastern on 94.9 CHRW Radio Western; podcast episodes available on demand.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-12-12",
+      "descriptionAudio": {
+        "url": "/audio/outlook-on-radio-western-piper-lj-204ba90608c450cc.mp3",
+        "text": "Hosted by siblings Brian and Kerry Kijewski and co-host Barry Toner, Outlook on Radio Western is a radio show and podcast from London, Ontario, Canada. Since 2018, the show has brought conversations about accessibility, inclusion, advocacy, culture and lived experience to the airwaves. Listen to the full podcast archive online or tune in to 94.9 CHRW Radio Western on Mondays from 11 a.m. to noon Eastern."
       }
     }
   ]
