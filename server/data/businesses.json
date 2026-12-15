@@ -2374,7 +2374,11 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-12-15"
+      "lastVerified": "2026-12-15",
+      "descriptionAudio": {
+        "url": "/audio/whitney-museum-whitney-descriptions-piper-lj-2a7748ec129a8d2d.mp3",
+        "text": "Whitney Descriptions is an accessibility program at the Whitney Museum of American Art in Manhattan. Blind and low-vision visitors can explore twentieth- and twenty-first-century American art with trained museum educators through free 90-minute verbal description tours, including virtual sessions and in-person opportunities to experience selected objects through touch. Recorded and written artwork descriptions are available at the museum or from home. Visitors who cannot attend a scheduled tour can contact the accessibility team to request an individual tour. Check the Whitney Descriptions page for current events and registration information."
+      }
     }
   ]
 }
