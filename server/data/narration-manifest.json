@@ -174,6 +174,12 @@
       "url": "/audio/outlook-on-radio-western-piper-lj-204ba90608c450cc.mp3",
       "sha256": "b34632584b846b89c2126deae3d4622fd0d8b3a93ffdfb354a60dd144ac5d475",
       "duration": 30.592290249433105
+    },
+    {
+      "id": "library-of-congress-nls-music-section",
+      "url": "/audio/library-of-congress-nls-music-section-piper-lj-bcd1c0e7a049617b.mp3",
+      "sha256": "a835d34e1c9ca33f264cf0695878676a3de27843a40ddcd449e884f9a851b688",
+      "duration": 40.1124716553288
     }
   ]
 }

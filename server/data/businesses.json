@@ -2232,7 +2232,11 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-12-15"
+      "lastVerified": "2026-12-15",
+      "descriptionAudio": {
+        "url": "/audio/library-of-congress-nls-music-section-piper-lj-bcd1c0e7a049617b.mp3",
+        "text": "The National Library Service for the Blind and Print Disabled (NLS) Music Section at the Library of Congress maintains a collection of more than 25,000 titles, including braille and large-print scores, recorded music instruction and music-related magazines. Eligible patrons can borrow materials by postage-free mail, and many audio and electronic braille titles can be downloaded through BARD. Existing NLS patrons can contact the Music Section directly; new patrons can use the enrollment page to learn how to qualify and apply. The collection focuses on music education and scores rather than recordings for recreational listening."
+      }
     }
   ]
 }
