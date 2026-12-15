@@ -2304,7 +2304,11 @@
       ],
       "certifications": [],
       "testimonial": null,
-      "lastVerified": "2026-12-15"
+      "lastVerified": "2026-12-15",
+      "descriptionAudio": {
+        "url": "/audio/bair-island-aquatic-center-piper-lj-51b487739252ebab.mp3",
+        "text": "Bair Island Aquatic Center is a rowing and paddling club serving the San Francisco Bay Area. Coach Kerry Kingdon advises blind and low-vision beginners to contact her first and typically begin with a Saturday indoor rowing class to learn the stroke. She can introduce participants to a coach for on-water training. Once ready, athletes may join guided group rowing sessions with a volunteer rowing guide, known as a rabbit. Paddling opportunities may also be available depending on coaching and guide availability. Contact the center before visiting to confirm current schedules and participation requirements."
+      }
     }
   ]
 }
