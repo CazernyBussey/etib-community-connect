@@ -2237,6 +2237,74 @@
         "url": "/audio/library-of-congress-nls-music-section-piper-lj-bcd1c0e7a049617b.mp3",
         "text": "The National Library Service for the Blind and Print Disabled (NLS) Music Section at the Library of Congress maintains a collection of more than 25,000 titles, including braille and large-print scores, recorded music instruction and music-related magazines. Eligible patrons can borrow materials by postage-free mail, and many audio and electronic braille titles can be downloaded through BARD. Existing NLS patrons can contact the Music Section directly; new patrons can use the enrollment page to learn how to qualify and apply. The collection focuses on music education and scores rather than recordings for recreational listening."
       }
+    },
+    {
+      "id": "bair-island-aquatic-center",
+      "legacyIds": [],
+      "name": "Bair Island Aquatic Center",
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "listingType": "Community Service Provider",
+      "directoryGroup": "business",
+      "categories": [
+        "Adaptive Sports",
+        "Accessible Recreation",
+        "Rowing and Paddling",
+        "Community Resources"
+      ],
+      "services": [
+        "Adaptive rowing and sculling",
+        "Beginner land-based rowing instruction",
+        "Individual on-water coaching",
+        "Guided group rowing for visually impaired athletes",
+        "Adaptive paddling referrals"
+      ],
+      "summary": "Bair Island Aquatic Center in Redwood City, California, offers adaptive rowing and accessible water recreation for athletes, including blind and visually impaired beginners.",
+      "description": "Bair Island Aquatic Center is a rowing and paddling club serving the San Francisco Bay Area. Coach Kerry Kingdon advises blind and low-vision beginners to contact her first and typically begin with a Saturday indoor rowing class to learn the stroke. She can introduce participants to a coach for on-water training. Once ready, athletes may join guided group rowing sessions with a volunteer rowing guide, known as a rabbit. Paddling opportunities may also be available depending on coaching and guide availability. Contact the center before visiting to confirm current schedules and participation requirements.",
+      "spokenSummary": "Bair Island Aquatic Center in Redwood City, California, offers adaptive rowing instruction for blind and visually impaired beginners. Contact Coach Kerry Kingdon to get started.",
+      "blindCommunitySupport": "Blind and low-vision athletes can build rowing skills through land-based instruction, on-water coaching and guided group rowing, with an identified contact to help them take the first step.",
+      "accessibility": "The adaptive program offers rowing guides and progressive instruction. Contact Coach Kerry for individual needs, guide availability, current class schedules and safety requirements before attending.",
+      "contact": {
+        "name": "Coach Kerry Kingdon",
+        "email": "outreach@gobair.org",
+        "phone": null,
+        "text": null,
+        "website": "https://www.gobair.org/adaptive-rowing-visually-impaired",
+        "preferredMethod": "Email",
+        "socialLinks": [
+          {
+            "label": "Adaptive rowing program",
+            "url": "https://gobair.org/Adaptive-Rowing-Sculling"
+          },
+          {
+            "label": "Everybody Rows",
+            "url": "https://www.gobair.org/erows"
+          },
+          {
+            "label": "Class calendar",
+            "url": "https://www.gobair.org/calendar-of-classes"
+          }
+        ]
+      },
+      "location": {
+        "city": "Redwood City",
+        "region": "California",
+        "country": "United States",
+        "serviceArea": "San Francisco Bay Area, California",
+        "remoteAvailable": false,
+        "remoteDetails": null,
+        "inPersonNotes": "1450 Maple Street, Redwood City, CA 94063. Contact the program before visiting."
+      },
+      "hours": "Class times vary with season, weather and guide availability; contact Coach Kerry to confirm.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-12-15"
     }
   ]
 }
