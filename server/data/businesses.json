@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdated": "2026-12-12",
+  "catalogUpdated": "2026-12-15",
   "businesses": [
     {
       "id": "liner-legal",
@@ -2162,6 +2162,77 @@
         "url": "/audio/outlook-on-radio-western-piper-lj-204ba90608c450cc.mp3",
         "text": "Hosted by siblings Brian and Kerry Kijewski and co-host Barry Toner, Outlook on Radio Western is a radio show and podcast from London, Ontario, Canada. Since 2018, the show has brought conversations about accessibility, inclusion, advocacy, culture and lived experience to the airwaves. Listen to the full podcast archive online or tune in to 94.9 CHRW Radio Western on Mondays from 11 a.m. to noon Eastern."
       }
+    },
+    {
+      "id": "library-of-congress-nls-music-section",
+      "legacyIds": [],
+      "name": "Library of Congress: NLS Music Section",
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "listingType": "Community Service Provider",
+      "directoryGroup": "business",
+      "categories": [
+        "Accessible Music Education",
+        "Libraries and Educational Resources",
+        "Braille Resources",
+        "Community Resources"
+      ],
+      "services": [
+        "Braille sheet music",
+        "Large-print sheet music",
+        "Electronic braille music scores",
+        "Recorded music instruction",
+        "Instrument learning materials",
+        "Music-related audio and braille magazines",
+        "BARD digital downloads",
+        "Postage-free mail lending"
+      ],
+      "summary": "The Library of Congress NLS Music Section provides free accessible music scores and instructional materials to eligible blind, low-vision and print-disabled readers.",
+      "description": "The National Library Service for the Blind and Print Disabled (NLS) Music Section at the Library of Congress maintains a collection of more than 25,000 titles, including braille and large-print scores, recorded music instruction and music-related magazines. Eligible patrons can borrow materials by postage-free mail, and many audio and electronic braille titles can be downloaded through BARD. Existing NLS patrons can contact the Music Section directly; new patrons can use the enrollment page to learn how to qualify and apply. The collection focuses on music education and scores rather than recordings for recreational listening.",
+      "spokenSummary": "The Library of Congress NLS Music Section offers eligible blind, low-vision and print-disabled musicians free access to braille and large-print sheet music, audio lessons and other accessible music education materials.",
+      "blindCommunitySupport": "Blind and visually impaired musicians, singers, instrumentalists, students and educators can find accessible music notation and instructional resources to support independent learning, practice and performance.",
+      "accessibility": "Materials are available in braille, electronic braille, large print and audio. Many digital titles are available through the BARD website or mobile app. Patrons can also request materials by telephone or email, and eligible users can receive equipment for audio cartridges without charge.",
+      "contact": {
+        "name": "NLS Music Section",
+        "email": "nlsm@loc.gov",
+        "phone": "1-800-424-8567 ext. 2",
+        "text": null,
+        "website": "https://www.loc.gov/nls/services-and-resources/music-service-and-materials/",
+        "preferredMethod": "Website",
+        "socialLinks": [
+          {
+            "label": "Music service enrollment",
+            "url": "https://www.loc.gov/nls/how-to-enroll/enroll-for-music-service-and-materials/"
+          },
+          {
+            "label": "NLS Music Notes blog",
+            "url": "https://blogs.loc.gov/nls-music-notes/"
+          },
+          {
+            "label": "Facebook",
+            "url": "https://www.facebook.com/thatallmayread"
+          }
+        ]
+      },
+      "location": {
+        "city": "Washington",
+        "region": "District of Columbia",
+        "country": "United States",
+        "serviceArea": "Nationwide",
+        "remoteAvailable": true,
+        "remoteDetails": "Telephone and email assistance, BARD downloads and postage-free mail delivery for eligible patrons.",
+        "inPersonNotes": null
+      },
+      "hours": "Online information available anytime; contact the Music Section for current assistance hours.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-12-15"
     }
   ]
 }
