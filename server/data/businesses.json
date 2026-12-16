@@ -2379,6 +2379,71 @@
         "url": "/audio/whitney-museum-whitney-descriptions-piper-lj-2a7748ec129a8d2d.mp3",
         "text": "Whitney Descriptions is an accessibility program at the Whitney Museum of American Art in Manhattan. Blind and low-vision visitors can explore twentieth- and twenty-first-century American art with trained museum educators through free 90-minute verbal description tours, including virtual sessions and in-person opportunities to experience selected objects through touch. Recorded and written artwork descriptions are available at the museum or from home. Visitors who cannot attend a scheduled tour can contact the accessibility team to request an individual tour. Check the Whitney Descriptions page for current events and registration information."
       }
+    },
+    {
+      "id": "hudson-crossing-park-riverwalk-sensory-trail",
+      "legacyIds": [],
+      "name": "Hudson Crossing Park - Riverwalk Sensory Trail",
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "listingType": "Community Service Provider",
+      "directoryGroup": "experience",
+      "categories": [
+        "Accessible Recreation",
+        "Nature and Outdoors",
+        "Sensory Trails",
+        "Audio Description"
+      ],
+      "services": [
+        "Accessible riverside nature trail",
+        "Tactile trail markers and sculptures",
+        "Resting areas",
+        "Audio interpretive signs in English and Spanish",
+        "Visitor accessibility planning"
+      ],
+      "summary": "A free riverside sensory trail near Schuylerville, New York, with tactile navigation features, bird sculptures and audio interpretation for blind and low-vision visitors.",
+      "description": "Hudson Crossing Park offers a sensory trail along the Hudson River near Schuylerville, New York. The approximately 1,540-foot route has a relatively level stone dust surface, wooden tactile markers at intersections and turnoffs, places to sit, and metal bird sculptures that visitors can explore by touch. Raised QR codes on heritage signs provide access to English and Spanish audio narration. Find the trail entrance at the east end of the main parking lot near the accessible portable restrooms. Admission is free, and the park is open daily from dawn to dusk throughout the year. Weather may affect trail conditions. Contact inclusion representative Wendy DeLaCruz for accessibility questions or help planning a visit.",
+      "spokenSummary": "Hudson Crossing Park near Schuylerville, New York, offers a free accessible riverside sensory trail with tactile markers, bird sculptures and audio narration. Contact Wendy DeLaCruz for help planning your visit.",
+      "blindCommunitySupport": "The trail offers blind and low-vision visitors opportunities to explore nature through sound and touch, with tactile route cues and an identified inclusion contact.",
+      "accessibility": "Relatively level stone dust trail, tactile wooden markers, resting areas, tactile bird sculptures, raised QR codes with bilingual audio, designated accessible parking and accessible portable restrooms. Contact Wendy for individual needs and current trail conditions.",
+      "contact": {
+        "name": "Wendy DeLaCruz, Inclusion Point of Contact",
+        "email": "wdelacruz@hudsoncrossingpark.org",
+        "phone": "518-350-7275",
+        "text": null,
+        "website": "https://www.hudsoncrossingpark.org/riverwalk-sensory-trail",
+        "preferredMethod": "Email",
+        "socialLinks": [
+          {
+            "label": "Accessibility and inclusion",
+            "url": "https://www.hudsoncrossingpark.org/accessibility"
+          },
+          {
+            "label": "Directions and visitor information",
+            "url": "https://www.hudsoncrossingpark.org/faqs"
+          }
+        ]
+      },
+      "location": {
+        "city": "Schuylerville",
+        "region": "New York",
+        "country": "United States",
+        "serviceArea": "Saratoga and Washington counties, New York",
+        "remoteAvailable": false,
+        "remoteDetails": null,
+        "inPersonNotes": "Champlain Canal Lock 5 Island, just north of Schuylerville off New York State Route 4. The sensory trail begins at the east end of the main parking lot, near the accessible portable restrooms. See the park FAQ for driving directions."
+      },
+      "hours": "Daily, dawn to dusk, year-round. Free admission; outdoor conditions vary with weather and season.",
+      "languages": [
+        "English",
+        "Spanish (audio interpretive signs)"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-12-16"
     }
   ]
 }
