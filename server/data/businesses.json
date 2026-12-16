@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdated": "2026-12-15",
+  "catalogUpdated": "2026-12-16",
   "businesses": [
     {
       "id": "liner-legal",
@@ -1973,7 +1973,7 @@
         "enabled": false,
         "rank": null
       },
-      "directoryGroup": "business",
+      "directoryGroup": "experience",
       "hours": "Contact the organization for current availability.",
       "languages": [
         "English"
@@ -2248,7 +2248,7 @@
         "rank": null
       },
       "listingType": "Community Service Provider",
-      "directoryGroup": "business",
+      "directoryGroup": "experience",
       "categories": [
         "Adaptive Sports",
         "Accessible Recreation",
@@ -2320,7 +2320,7 @@
         "rank": null
       },
       "listingType": "Community Service Provider",
-      "directoryGroup": "business",
+      "directoryGroup": "experience",
       "categories": [
         "Arts and Culture",
         "Accessible Recreation",

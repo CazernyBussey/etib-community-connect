@@ -105,8 +105,8 @@ function validateBusiness(business, index, errors, ids, legacyIds, featuredRanks
   }
 
   requiredString(business.name, `${field}.name`, errors);
-  if (business.directoryGroup !== undefined && !["business", "media"].includes(business.directoryGroup)) {
-    errors.push(`${field}.directoryGroup must be business or media.`);
+  if (business.directoryGroup !== undefined && !["business", "media", "experience"].includes(business.directoryGroup)) {
+    errors.push(`${field}.directoryGroup must be business, media, or experience.`);
   }
   if (!businessStatuses.includes(business.status)) {
     errors.push(`${field}.status must be active or inactive.`);
@@ -304,10 +304,10 @@ function supportsContactMethod(business, method) {
   return !method || methods[method] === true;
 }
 
-function isMediaListing(business) {
-  if (business.directoryGroup) return business.directoryGroup === "media";
+function getListingGroup(business) {
+  if (business.directoryGroup) return business.directoryGroup;
   const text = [...business.categories, ...business.services].join(" ").toLowerCase();
-  return mediaCategoryTerms.some((term) => text.includes(term));
+  return mediaCategoryTerms.some((term) => text.includes(term)) ? "media" : "business";
 }
 
 export function searchBusinesses(catalog, filters = {}) {
@@ -334,7 +334,7 @@ export function searchBusinesses(catalog, filters = {}) {
       return locationText.includes(location);
     })
     .filter((business) => supportsContactMethod(business, contactMethod))
-    .filter((business) => !group || (group === "media" ? isMediaListing(business) : group === "business" ? !isMediaListing(business) : true))
+    .filter((business) => !group || (!["business", "media", "experience"].includes(group) || getListingGroup(business) === group))
     .sort((left, right) => {
       if (left.featured.enabled !== right.featured.enabled) return left.featured.enabled ? -1 : 1;
       const leftRank = left.featured.rank ?? Number.MAX_SAFE_INTEGER;

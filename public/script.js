@@ -366,13 +366,19 @@
     let directoryGroup = "business";
 
     const initialParameters = new URLSearchParams(window.location.search);
-    directoryGroup = initialParameters.get("group") === "media" ? "media" : "business";
+    const groupLabels = {
+      business: { search: "Find businesses and organizations", query: "Business, service, or location", example: "Example: advocacy or New York", listing: "business listing" },
+      media: { search: "Find podcasts and media", query: "Podcast, media outlet, or topic", example: "Example: interviews or radio", listing: "media listing" },
+      experience: { search: "Find accessible experiences", query: "Experience, activity, or location", example: "Example: museum or adaptive sports", listing: "accessible experience" }
+    };
+    const validGroup = (value) => Object.hasOwn(groupLabels, value) ? value : "business";
+    directoryGroup = validGroup(initialParameters.get("group"));
     queryField.value = initialParameters.get("q") || "";
 
     function updateAddressBar() {
       const parameters = new URLSearchParams();
       if (queryField.value.trim()) parameters.set("q", queryField.value.trim());
-      if (directoryGroup === "media") parameters.set("group", "media");
+      if (directoryGroup !== "business") parameters.set("group", directoryGroup);
       const search = parameters.toString();
       window.history.replaceState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}`);
     }
@@ -389,8 +395,7 @@
 
     function renderCurrentBusiness({ focusStatus = false, continuePlayback = false } = {}) {
       stopDirectoryPreview();
-      const media = directoryGroup === "media";
-      const listingType = media ? "media listing" : "business listing";
+      const listingType = groupLabels[directoryGroup].listing;
       const audioUrl = currentBusiness && descriptionAudioUrl(currentBusiness);
       if (audioUrl) {
         if (directoryAudio.getAttribute("src") !== audioUrl) directoryAudio.src = audioUrl;
@@ -528,13 +533,13 @@
     }
 
     function updateDirectoryTabs() {
-      const media = directoryGroup === "media";
-      searchHeading.textContent = media ? "Find podcasts and media" : "Find businesses and organizations";
+      const labels = groupLabels[directoryGroup];
+      searchHeading.textContent = labels.search;
       searchButton.textContent = "Search";
-      queryLabel.textContent = media ? "Podcast, media outlet, or topic" : "Business, service, or location";
-      queryField.placeholder = media ? "Example: interviews or radio" : "Example: advocacy or New York";
-      resultsHeading.textContent = media ? "Media listing" : "Business listing";
-      listingNavigator.setAttribute("aria-label", media ? "Browse media listings" : "Browse business listings");
+      queryLabel.textContent = labels.query;
+      queryField.placeholder = labels.example;
+      resultsHeading.textContent = labels.listing.charAt(0).toUpperCase() + labels.listing.slice(1);
+      listingNavigator.setAttribute("aria-label", `Browse ${labels.listing}s`);
       directoryTabs.forEach((tab) => {
         const selected = tab.dataset.directoryGroup === directoryGroup;
         tab.classList.toggle("is-active", selected);
@@ -544,7 +549,7 @@
 
     directoryTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        const nextGroup = tab.dataset.directoryGroup === "media" ? "media" : "business";
+        const nextGroup = validGroup(tab.dataset.directoryGroup);
         if (nextGroup === directoryGroup) return;
         directoryGroup = nextGroup;
         updateDirectoryTabs();

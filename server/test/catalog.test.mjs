@@ -72,3 +72,17 @@ test("every listing has a matching hosted audio description", () => {
     assert.equal(summarizeBusiness(business).descriptionAudio, business.descriptionAudio.url);
   }
 });
+
+test("accessible experiences have their own exclusive searchable section", () => {
+  const catalog = loadCatalog();
+  const groups = ["business", "media", "experience"].map(group => searchBusinesses(catalog, { group }).map(b => b.id));
+  const [business, media, experiences] = groups;
+  for (const id of ["borp-adaptive-sports", "bair-island-aquatic-center", "whitney-museum-whitney-descriptions"]) {
+    assert.ok(experiences.includes(id));
+    assert.ok(!business.includes(id));
+    assert.ok(!media.includes(id));
+  }
+  assert.equal(new Set(groups.flat()).size, activeBusinesses(catalog).length);
+  assert.equal(groups.flat().length, activeBusinesses(catalog).length);
+  assert.ok(searchBusinesses(catalog, { group: "experience", query: "Whitney" }).some(b => b.id === "whitney-museum-whitney-descriptions"));
+});
