@@ -192,6 +192,12 @@
       "url": "/audio/whitney-museum-whitney-descriptions-piper-lj-2a7748ec129a8d2d.mp3",
       "sha256": "c0f290d92f016533ac2af9322bb305fab11286a02c951aca0173c68c8a48cfdf",
       "duration": 39.787392290249436
+    },
+    {
+      "id": "hudson-crossing-park-riverwalk-sensory-trail",
+      "url": "/audio/hudson-crossing-park-riverwalk-sensory-trail-piper-lj-1f432120b18fe4cd.mp3",
+      "sha256": "4950bdab57490a4575b8403f3b9748e8f80dce3e2564fbf247e740cc94381b4a",
+      "duration": 45.26730158730159
     }
   ]
 }
