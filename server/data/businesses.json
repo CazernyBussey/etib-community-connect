@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogUpdated": "2026-12-16",
+  "catalogUpdated": "2026-12-17",
   "businesses": [
     {
       "id": "liner-legal",
@@ -2448,6 +2448,69 @@
         "url": "/audio/hudson-crossing-park-riverwalk-sensory-trail-piper-lj-1f432120b18fe4cd.mp3",
         "text": "Hudson Crossing Park offers a sensory trail along the Hudson River near Schuylerville, New York. The approximately 1,540-foot route has a relatively level stone dust surface, wooden tactile markers at intersections and turnoffs, places to sit, and metal bird sculptures that visitors can explore by touch. Raised QR codes on heritage signs provide access to English and Spanish audio narration. Find the trail entrance at the east end of the main parking lot near the accessible portable restrooms. Admission is free, and the park is open daily from dawn to dusk throughout the year. Weather may affect trail conditions. Contact inclusion representative Wendy DeLaCruz for accessibility questions or help planning a visit."
       }
+    },
+    {
+      "id": "the-henry-ford-museum-accessible-experiences",
+      "legacyIds": [],
+      "name": "The Henry Ford Museum - Tactile Tours and Virtual Experiences",
+      "status": "active",
+      "featured": {
+        "enabled": false,
+        "rank": null
+      },
+      "listingType": "Community Service Provider",
+      "directoryGroup": "experience",
+      "categories": [
+        "Arts and Culture",
+        "Accessible Recreation",
+        "Audio Description",
+        "Museum Accessibility"
+      ],
+      "services": [
+        "Guided tactile museum tours",
+        "Virtual verbal description programs",
+        "Aira visual interpreting",
+        "Descriptive audio for selected films"
+      ],
+      "summary": "Explore American history and innovation through hands-on museum tours and remotely accessible described programs in Dearborn, Michigan.",
+      "description": "The Henry Ford Museum of American Innovation in Dearborn, Michigan offers 90-minute tactile tours with opportunities to explore selected artifacts and models by touch. Request a tour by email at least two weeks in advance; three weeks is preferred. Virtual programs use detailed verbal descriptions of images and can be joined online or by telephone. Email the accessibility team for registration and upcoming dates. Aira visual interpreting is available across The Henry Ford venues, and selected Giant Screen Experience films offer descriptive audio. Confirm admission costs and current program availability before visiting.",
+      "spokenSummary": "The Henry Ford in Dearborn, Michigan offers tactile museum tours, virtual verbal description programs accessible by phone or online, and Aira visual interpreting. Contact the accessibility team to register.",
+      "blindCommunitySupport": "Blind and low-vision visitors can explore American history, technology and innovation through touch and verbal descriptions, including from home.",
+      "accessibility": "Request tactile tours at least two weeks ahead, preferably three. Virtual programs are available by web link and telephone. Aira is available across venues; contact the team for descriptive audio film availability.",
+      "contact": {
+        "name": "Accessibility Team, The Henry Ford",
+        "email": "accessibility@thehenryford.org",
+        "phone": "313-982-6001",
+        "text": null,
+        "website": "https://www.thehenryford.org/visit/plan-your-visit/accessibility/blind-or-low-vision",
+        "preferredMethod": "Email",
+        "socialLinks": [
+          {
+            "label": "General accessibility information",
+            "url": "https://www.thehenryford.org/visit/plan-your-visit/accessibility/"
+          },
+          {
+            "label": "Plan your visit",
+            "url": "https://www.thehenryford.org/visit/plan-your-visit"
+          }
+        ]
+      },
+      "location": {
+        "city": "Dearborn",
+        "region": "Michigan",
+        "country": "United States",
+        "serviceArea": "Dearborn, Michigan; virtual programs accessible remotely",
+        "remoteAvailable": true,
+        "remoteDetails": "Virtual verbal description programs by web link or telephone; email the accessibility team for dates and registration.",
+        "inPersonNotes": "20900 Oakwood Boulevard, Dearborn, MI 48124. Email to arrange a tactile tour before visiting."
+      },
+      "hours": "Museum standard hours are 9:30 a.m. to 5 p.m. daily; verify holiday hours and program schedules before visiting.",
+      "languages": [
+        "English"
+      ],
+      "certifications": [],
+      "testimonial": null,
+      "lastVerified": "2026-12-17"
     }
   ]
 }
