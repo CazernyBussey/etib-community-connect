@@ -198,6 +198,12 @@
       "url": "/audio/hudson-crossing-park-riverwalk-sensory-trail-piper-lj-1f432120b18fe4cd.mp3",
       "sha256": "4950bdab57490a4575b8403f3b9748e8f80dce3e2564fbf247e740cc94381b4a",
       "duration": 45.26730158730159
+    },
+    {
+      "id": "the-henry-ford-museum-accessible-experiences",
+      "url": "/audio/the-henry-ford-museum-accessible-experiences-piper-lj-4b3231b9c03071a1.mp3",
+      "sha256": "8911097c8aeb0fd947469574f97a8605e0c086d2b56e96f69df54939b60be899",
+      "duration": 41.15736961451247
     }
   ]
 }
